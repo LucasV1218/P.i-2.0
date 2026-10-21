@@ -1,3 +1,6 @@
+
+import { getFilteredProducts, deleteProductById } from './data.js';
+
 // ── Router ──
 function navigate(page) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -154,9 +157,9 @@ function navigate(page) {
     setTimeout(() => msg.style.display = 'none', 2400);
   }
   function deleteProduct(id) {
-    products = products.filter(p => p.id !== id);
-    renderProducts();
-    renderStore();
+    products = deleteProductById(products, id); // Usando a função importada
+    renderProducts(products);
+    renderStore(products);
   }
   function renderProducts() {
     const list = document.getElementById('prod-list');
