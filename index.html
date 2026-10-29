@@ -408,6 +408,29 @@ h1>MANIPLY</h1>
       footer { flex-direction:column; gap:8px; text-align:center; padding:24px 20px; }
     }
     @media(prefers-reduced-motion:reduce) { .blob { animation:none; } }
+
+    .auth-open-btn{display:inline-flex;align-items:center;background:transparent;color:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px;font:600 .9rem Inter,sans-serif;cursor:pointer;margin-right:10px}
+    .auth-open-btn:hover{background:rgba(255,255,255,.08)}
+    .auth-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.76);backdrop-filter:blur(14px)}
+    .auth-overlay.open{display:flex}
+    .auth-card{width:min(100%,460px);padding:32px;background:#101014;border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:0 24px 90px rgba(0,0,0,.65);position:relative}
+    .auth-card h2{font-size:1.65rem;margin:0 0 8px}
+    .auth-description{color:var(--dim);line-height:1.55;font-size:.94rem;margin-bottom:24px}
+    .auth-field{display:block;margin-bottom:15px}
+    .auth-field span{display:block;font-size:.83rem;color:var(--dim);margin-bottom:7px}
+    .auth-field input{width:100%;padding:13px 14px;color:white;background:#08080b;border:1px solid rgba(255,255,255,.16);border-radius:11px;font:inherit;outline:none}
+    .auth-field input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(95,227,161,.1)}
+    .auth-submit{width:100%;border:0;border-radius:12px;padding:14px;background:var(--white);color:#08080b;font:700 1rem Inter,sans-serif;cursor:pointer;margin-top:4px}
+    .auth-submit:disabled{opacity:.55;cursor:wait}
+    .auth-switches{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .auth-link{border:0;background:transparent;color:var(--green);cursor:pointer;font:500 .88rem Inter,sans-serif;padding:4px 0}
+    .auth-close{position:absolute;right:16px;top:14px;width:34px;height:34px;border:1px solid var(--border);background:transparent;color:white;border-radius:50%;cursor:pointer;font-size:1.1rem}
+    .auth-message{display:none;padding:11px 12px;margin:0 0 16px;border-radius:10px;font-size:.88rem;line-height:1.45}
+    .auth-message.error{display:block;background:rgba(255,107,107,.1);color:#ff9999;border:1px solid rgba(255,107,107,.22)}
+    .auth-message.success{display:block;background:rgba(95,227,161,.1);color:#8cf0bb;border:1px solid rgba(95,227,161,.22)}
+    .auth-user-label{color:var(--dim);font-size:.8rem;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle;margin-right:8px}
+    @media(max-width:700px){.auth-open-btn{margin-right:0;padding:8px 11px}nav{padding-left:18px!important;padding-right:18px!important}.auth-card{padding:25px 21px}}
+
   </style>
 </head>
 <body>
@@ -450,6 +473,8 @@ h1>MANIPLY</h1>
     <li><a onclick="navigate('clients')" data-page="clients">Clientes</a></li>
     <li><a onclick="navigate('contact')" data-page="contact">Suporte</a></li>
   </ul>
+  <div id="auth-user-area"></div>
+  <button class="auth-open-btn" id="auth-open-login" onclick="openAuthModal('login')">Entrar</button>
   <div class="nav-cta" onclick="abrirSistema()" title="Acesso exclusivo para microempreendedores">Comece seu negócio ↗</div>
 </nav>
 
@@ -487,7 +512,25 @@ h1>MANIPLY</h1>
       </div>
     </div>
   </div>
-  <footer><span>© 2025 MANIPLY</span><span style="font-style:italic;font-weight:900;">m</span><span>Lucas Valente</span></footer>
+  
+<div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <section class="auth-card">
+    <button class="auth-close" type="button" onclick="closeAuthModal()" aria-label="Fechar">×</button>
+    <div class="logo" style="margin-bottom:24px;cursor:default"><div class="logo-mark">m</div> MANIPLY</div>
+    <h2 id="auth-title">Entre na sua conta</h2>
+    <p class="auth-description" id="auth-description">Acesse o painel do seu negócio com segurança.</p>
+    <div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+    <form id="auth-form">
+      <label class="auth-field" id="auth-name-wrap" hidden><span>Nome completo</span><input id="auth-name" name="name" type="text" autocomplete="name" maxlength="120" /></label>
+      <label class="auth-field"><span>E-mail</span><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label class="auth-field" id="auth-password-wrap"><span>Senha</span><input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required /></label>
+      <button class="auth-submit" id="auth-submit" type="submit">Entrar</button>
+    </form>
+    <div class="auth-switches"><button class="auth-link" type="button" id="auth-toggle-mode">Criar uma conta</button><button class="auth-link" type="button" id="auth-forgot">Esqueci minha senha</button></div>
+  </section>
+</div>
+
+<footer><span>© 2025 MANIPLY</span><span style="font-style:italic;font-weight:900;">m</span><span>Lucas Valente</span></footer>
 </div>
 
 <!-- ══════════ ABOUT ══════════ -->
@@ -948,6 +991,10 @@ h1>MANIPLY</h1>
 
   // Atalho: "Comece seu negócio" -> abre a página de negócio, na aba de Cadastro
   function abrirSistema() {
+    if (!window.maniplyUser) {
+      window.openAuthModal('login');
+      return;
+    }
     navigate('business');
     showSysTab('cadastro');
   }
@@ -1329,8 +1376,10 @@ h1>MANIPLY</h1>
   });
 
   initFi();
-</script src= "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</script src = "app.js"></script>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
 
 </body>
 </html>
