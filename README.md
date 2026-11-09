@@ -37,9 +37,9 @@ Microempreendedores enfrentam:
 
 ```
 P.i-2.0/
-├── index.html    → SPA completa com HTML + CSS embutido
-├── app.js        → Lógica JavaScript (380+ linhas)
-├── Css/          → Organização de estilos (future)
+├── index.html    → Estrutura da SPA e carregamento dos recursos
+├── app.js        → Lógica JavaScript da interface
+├── Css/style.css → Estilos da aplicação
 └── README.md     → Documentação
 ```
 

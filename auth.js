@@ -1,12 +1,6 @@
 (function () {
   'use strict'; // Ativa o modo estrito do JavaScript para evitar erros silenciosos e melhorar a segurança.
 
-  // Obtém a URL do Supabase armazenada no objeto global `window`.
-  const url = window.MANIPLY_SUPABASE_URL;
-
-  // Obtém a chave do Supabase armazenada no objeto global `window`.
-  const key = window.MANIPLY_SUPABASE_KEY;
-
   // Seleciona o elemento do modal de autenticação pelo ID.
   const modal = document.getElementById('auth-overlay');
 
@@ -52,8 +46,8 @@
   // Seleciona a área do usuário autenticado pelo ID.
   const userArea = document.getElementById('auth-user-area');
 
-  // Declara uma variável para armazenar o cliente do Supabase (inicialmente nula).
-  let client = null;
+  // Usa o cliente inicializado por supabaseClient.js.
+  const client = window.maniplySupabaseClient;
 
   // Define o modo inicial como 'login'.
   let mode = 'login';
@@ -103,3 +97,140 @@
       title.textContent = 'Recuperar senha'; // Define o título para o modo de recuperação.
       description.textContent = 'Informe seu e-mail para receber o link de recuperação.'; // Define a descrição para o modo de recuperação.
       submit.textContent = 'Enviar link'; // Define o texto do botão de envio para o modo de recuperação.
+    } else {
+      title.textContent = 'Entrar';
+      description.textContent = 'Acesse sua conta Maniply.';
+      submit.textContent = 'Entrar';
+      toggle.textContent = 'Criar uma conta';
+    }
+  }
+
+  window.openAuthModal = function (next) {
+    setMode(next || 'login');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => (mode === 'signup' ? nameInput : emailInput).focus(), 40);
+  };
+
+  window.closeAuthModal = function () {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    clearMsg();
+  };
+
+  function setUser(user) {
+    window.maniplyUser = user || null;
+    if (!user) {
+      loginButton.textContent = 'Entrar';
+      loginButton.onclick = () => window.openAuthModal('login');
+      userArea.innerHTML = '';
+      return;
+    }
+
+    loginButton.textContent = 'Sair';
+    userArea.innerHTML = '<span class="auth-user-label"></span>';
+    const label = userArea.querySelector('.auth-user-label');
+    label.textContent = user.email || 'Conta autenticada';
+    label.title = user.email || '';
+    loginButton.onclick = async () => {
+      try {
+        await window.maniplyAuth.sair();
+        setUser(null);
+        window.openAuthModal('login');
+        msg('Você saiu da sua conta.', 'success');
+      } catch (error) {
+        msg(readableError(error), 'error');
+      }
+    };
+  }
+
+  function readableError(error) {
+    const text = error?.message || 'Ocorreu um erro inesperado.';
+    if (/Invalid login credentials/i.test(text)) return 'E-mail ou senha incorretos.';
+    if (/Email not confirmed/i.test(text)) return 'Confirme seu e-mail antes de entrar.';
+    if (/User already registered/i.test(text)) return 'Já existe uma conta com esse e-mail.';
+    return text;
+  }
+
+  async function init() {
+    if (!client) {
+      throw new Error('O cliente Supabase não foi inicializado.');
+    }
+
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+    setUser(data.session?.user || null);
+
+    client.auth.onAuthStateChange((event, session) => {
+      setUser(session?.user || null);
+      if (event === 'PASSWORD_RECOVERY') {
+        window.openAuthModal('recovery');
+        description.textContent = 'Defina sua nova senha.';
+        passwordWrap.hidden = false;
+        passwordInput.required = true;
+        submit.textContent = 'Atualizar senha';
+        form.dataset.updatePassword = 'true';
+      }
+    });
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) window.closeAuthModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') window.closeAuthModal();
+    });
+    toggle.addEventListener('click', () => setMode(mode === 'signup' ? 'login' : 'signup'));
+    forgot.addEventListener('click', () => setMode('recovery'));
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      clearMsg();
+      submit.disabled = true;
+      const previous = submit.textContent;
+      submit.textContent = 'Aguarde...';
+
+      try {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        if (form.dataset.updatePassword === 'true') {
+          if (password.length < 8) throw new Error('A senha deve ter pelo menos 8 caracteres.');
+          await window.maniplyAuth.atualizarSenha(password);
+          delete form.dataset.updatePassword;
+          msg('Senha atualizada com sucesso.', 'success');
+          setTimeout(() => setMode('login'), 900);
+        } else if (mode === 'signup') {
+          const fullName = nameInput.value.trim();
+          if (!fullName) throw new Error('Informe seu nome completo.');
+          if (password.length < 8) throw new Error('A senha deve ter pelo menos 8 caracteres.');
+          const data = await window.maniplyAuth.cadastrarUsuario(fullName, email, password);
+          if (data.session) {
+            setUser(data.user);
+            msg('Conta criada com sucesso.', 'success');
+            setTimeout(() => { window.closeAuthModal(); window.abrirSistema(); }, 500);
+          } else {
+            msg('Cadastro realizado. Confira seu e-mail para confirmar a conta.', 'success');
+            setMode('login');
+          }
+        } else if (mode === 'login') {
+          const data = await window.maniplyAuth.entrar(email, password);
+          setUser(data.user);
+          msg('Login realizado com sucesso.', 'success');
+          setTimeout(() => { window.closeAuthModal(); window.abrirSistema(); }, 400);
+        } else {
+          await window.maniplyAuth.recuperarSenha(email, window.location.href.split('#')[0]);
+          msg('Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.', 'success');
+        }
+      } catch (error) {
+        msg(readableError(error), 'error');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = previous;
+      }
+    });
+  }
+
+  init().catch(error => {
+    console.error('Não foi possível inicializar a autenticação do Supabase.', error);
+    msg('A autenticação está indisponível no momento.', 'error');
+  });
+})();

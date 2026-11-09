@@ -1,14 +1,49 @@
+/* Explicação didática de `*, *::before, *::after`:
+ * `box-sizing: border-box` — define como largura e altura contabilizam preenchimento e borda.
+ * `margin: 0` — define o espaço externo ao redor do elemento.
+ * `padding: 0` — define o espaço interno entre o conteúdo e as bordas. */
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    /* Explicação didática de `:root`:
+     * `--black: #060608` — guarda um valor reutilizável do tema (variável CSS).
+     * `--white: #fff` — guarda um valor reutilizável do tema (variável CSS).
+     * `--dim: rgba(255,255,255,0.72)` — guarda um valor reutilizável do tema (variável CSS).
+     * `--muted: rgba(255,255,255,0.25)` — guarda um valor reutilizável do tema (variável CSS).
+     * `--border: rgba(255,255,255,0.10)` — guarda um valor reutilizável do tema (variável CSS).
+     * `--green: #5fe3a1` — guarda um valor reutilizável do tema (variável CSS).
+     * `--red: #ff6b6b` — guarda um valor reutilizável do tema (variável CSS). */
     :root {
       --black:#060608; --white:#fff;
       --dim:rgba(255,255,255,0.72); --muted:rgba(255,255,255,0.25);
       --border:rgba(255,255,255,0.10); --green:#5fe3a1; --red:#ff6b6b;
     }
+    /* Explicação didática de `html`:
+     * `scroll-behavior: smooth` — define o comportamento da rolagem, inclusive ao navegar por âncora. */
     html { scroll-behavior:smooth; }
+    /* Explicação didática de `body`:
+     * `background: var(--black)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-family: 'Inter',sans-serif` — define a família tipográfica e as alternativas de fonte.
+     * `overflow-x: hidden` — controla o conteúdo excedente no eixo horizontal.
+     * `min-height: 100vh` — define a altura minima do elemento.
+     * `font-size: 17px` — define o tamanho do texto. */
     body { background:var(--black); color:var(--white); font-family:'Inter',sans-serif; overflow-x:hidden; min-height:100vh; font-size:17px; }
 
     /* ── GLASS BG ── */
+    /* Explicação didática de `.glass-canvas`:
+     * `position: fixed` — define o método de posicionamento do elemento.
+     * `inset: 0` — define simultaneamente os afastamentos em relação as quatro bordas.
+     * `z-index: 0` — define a ordem de sobreposição do elemento em relação aos demais.
+     * `pointer-events: none` — controla se o elemento pode receber eventos do mouse ou toque.
+     * `overflow: hidden` — controla o conteúdo que ultrapassa os limites do elemento. */
     .glass-canvas { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+    /* Explicação didática de `.blob`:
+     * `position: absolute` — define o método de posicionamento do elemento.
+     * `border-radius: 50%` — arredonda os cantos do elemento.
+     * `background: radial-gradient(ellipse at 38% 32%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.07) 45%, transparent 100%)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `backdrop-filter: blur(48px) saturate(2.2)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento.
+     * `-webkit-backdrop-filter: blur(48px) saturate(2.2)` — fornece a versao compatível com WebKit do efeito aplicado ao fundo.
+     * `box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.10), inset 1px 0 0 rgba(255,255,255,0.20), 0 0 120px rgba(255,255,255,0.06), 0 0 240px rgba(180,160,255,0.06)` — cria sombras internas ou externas para dar profundidade.
+     * `border: 1px solid rgba(255,255,255,0.22)` — define largura, estilo e cor da borda. */
     .blob {
       position:absolute; border-radius:50%;
       background:radial-gradient(ellipse at 38% 32%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.07) 45%, transparent 100%);
@@ -17,377 +52,1927 @@
       box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.10), inset 1px 0 0 rgba(255,255,255,0.20), 0 0 120px rgba(255,255,255,0.06), 0 0 240px rgba(180,160,255,0.06);
       border:1px solid rgba(255,255,255,0.22);
     }
+    /* Explicação didática de `.blob::before`:
+     * `content: ''` — gera o conteúdo textual de um pseudo-elemento.
+     * `position: absolute` — define o método de posicionamento do elemento.
+     * `inset: 0` — define simultaneamente os afastamentos em relação as quatro bordas.
+     * `border-radius: inherit` — arredonda os cantos do elemento.
+     * `background: conic-gradient(from 200deg at 30% 25%, rgba(120,200,255,0.22), rgba(180,120,255,0.18), rgba(95,227,161,0.16), rgba(255,200,100,0.10), rgba(120,200,255,0.08))` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `mix-blend-mode: screen` — define como as cores do elemento se misturam com o fundo. */
     .blob::before { content:''; position:absolute; inset:0; border-radius:inherit; background:conic-gradient(from 200deg at 30% 25%, rgba(120,200,255,0.22), rgba(180,120,255,0.18), rgba(95,227,161,0.16), rgba(255,200,100,0.10), rgba(120,200,255,0.08)); mix-blend-mode:screen; }
+    /* Explicação didática de `.blob::after`:
+     * `content: ''` — gera o conteúdo textual de um pseudo-elemento.
+     * `position: absolute` — define o método de posicionamento do elemento.
+     * `top: 8%` — posiciona o elemento em relação a borda superior do contexto.
+     * `left: 14%` — posiciona o elemento em relação a borda esquerda do contexto.
+     * `width: 38%` — define a largura do elemento.
+     * `height: 28%` — define a altura do elemento.
+     * `border-radius: 50%` — arredonda os cantos do elemento.
+     * `background: radial-gradient(ellipse, rgba(255,255,255,0.55) 0%, transparent 100%)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `filter: blur(6px)` — aplica um efeito visual ao proprio elemento. */
     .blob::after { content:''; position:absolute; top:8%; left:14%; width:38%; height:28%; border-radius:50%; background:radial-gradient(ellipse, rgba(255,255,255,0.55) 0%, transparent 100%); filter:blur(6px); }
+    /* Explicação didática de `.blob-1`:
+     * `width: 680px` — define a largura do elemento.
+     * `height: 680px` — define a altura do elemento.
+     * `top: -160px` — posiciona o elemento em relação a borda superior do contexto.
+     * `right: -120px` — posiciona o elemento em relação a borda direita do contexto.
+     * `animation: drift1 22s ease-in-out infinite alternate` — associa uma animação e configura sua duracao, ritmo e repeticao. */
     .blob-1 { width:680px; height:680px; top:-160px; right:-120px; animation:drift1 22s ease-in-out infinite alternate; }
+    /* Explicação didática de `.blob-2`:
+     * `width: 460px` — define a largura do elemento.
+     * `height: 460px` — define a altura do elemento.
+     * `bottom: 5%` — posiciona o elemento em relação a borda inferior do contexto.
+     * `left: -100px` — posiciona o elemento em relação a borda esquerda do contexto.
+     * `animation: drift2 28s ease-in-out infinite alternate` — associa uma animação e configura sua duracao, ritmo e repeticao. */
     .blob-2 { width:460px; height:460px; bottom:5%; left:-100px; animation:drift2 28s ease-in-out infinite alternate; }
+    /* Explicação didática de `.blob-3`:
+     * `width: 320px` — define a largura do elemento.
+     * `height: 320px` — define a altura do elemento.
+     * `top: 38%` — posiciona o elemento em relação a borda superior do contexto.
+     * `left: 55%` — posiciona o elemento em relação a borda esquerda do contexto.
+     * `animation: drift3 18s ease-in-out infinite alternate` — associa uma animação e configura sua duracao, ritmo e repeticao. */
     .blob-3 { width:320px; height:320px; top:38%; left:55%; animation:drift3 18s ease-in-out infinite alternate; }
+    /* Explicação didática de `.blob-4`:
+     * `width: 220px` — define a largura do elemento.
+     * `height: 220px` — define a altura do elemento.
+     * `top: 62%` — posiciona o elemento em relação a borda superior do contexto.
+     * `right: 8%` — posiciona o elemento em relação a borda direita do contexto.
+     * `opacity: .8` — controla o nivel de opacidade e transparência do elemento.
+     * `animation: drift1 24s ease-in-out infinite alternate-reverse` — associa uma animação e configura sua duracao, ritmo e repeticao. */
     .blob-4 { width:220px; height:220px; top:62%; right:8%; opacity:.8; animation:drift1 24s ease-in-out infinite alternate-reverse; }
+    /* Define as etapas de `drift1`: os fundos decorativos mudam gradualmente de posição, rotação ou escala. */
     @keyframes drift1 { from{transform:translate(0,0) rotate(0) scale(1)} to{transform:translate(30px,50px) rotate(8deg) scale(1.06)} }
+    /* Define as etapas de `drift2`: os fundos decorativos mudam gradualmente de posição, rotação ou escala. */
     @keyframes drift2 { from{transform:translate(0,0) rotate(0) scale(1)} to{transform:translate(-20px,-40px) rotate(-6deg) scale(1.04)} }
+    /* Define as etapas de `drift3`: os fundos decorativos mudam gradualmente de posição, rotação ou escala. */
     @keyframes drift3 { from{transform:translate(0,0) scale(1)} to{transform:translate(16px,-22px) scale(1.1)} }
+    /* Explicação didática de `.ribbon`:
+     * `position: fixed` — define o método de posicionamento do elemento.
+     * `pointer-events: none` — controla se o elemento pode receber eventos do mouse ou toque.
+     * `z-index: 0` — define a ordem de sobreposição do elemento em relação aos demais. */
     .ribbon { position:fixed; pointer-events:none; z-index:0; }
 
     /* ── NAV ── */
+    /* Explicação didática de `nav`:
+     * `position: fixed` — define o método de posicionamento do elemento.
+     * `top: 0` — posiciona o elemento em relação a borda superior do contexto.
+     * `left: 0` — posiciona o elemento em relação a borda esquerda do contexto.
+     * `right: 0` — posiciona o elemento em relação a borda direita do contexto.
+     * `z-index: 200` — define a ordem de sobreposição do elemento em relação aos demais.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `padding: 14px 48px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: rgba(6,6,8,0.72)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `backdrop-filter: blur(28px) saturate(1.6)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento.
+     * `-webkit-backdrop-filter: blur(28px) saturate(1.6)` — fornece a versao compatível com WebKit do efeito aplicado ao fundo.
+     * `border-bottom: 1px solid rgba(255,255,255,0.07)` — define a borda inferior. */
     nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:14px 48px; background:rgba(6,6,8,0.72); backdrop-filter:blur(28px) saturate(1.6); -webkit-backdrop-filter:blur(28px) saturate(1.6); border-bottom:1px solid rgba(255,255,255,0.07); }
+    /* Explicação didática de `.logo`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `font-size: 1.1rem` — define o tamanho do texto.
+     * `letter-spacing: .06em` — ajusta o espaço entre os caracteres.
+     * `text-decoration: none` — controla decorações do texto, como sublinhado.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento. */
     .logo { display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.1rem; letter-spacing:.06em; text-decoration:none; color:var(--white); cursor:pointer; }
+    /* Explicação didática de `.logo-mark`:
+     * `width: 34px` — define a largura do elemento.
+     * `height: 34px` — define a altura do elemento.
+     * `background: linear-gradient(145deg,#222228,#111114)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `border-radius: 9px` — arredonda os cantos do elemento.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: center` — distribui e alinha os itens no eixo principal do layout.
+     * `font-style: italic` — define o estilo da fonte, como itálico.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `font-size: 1.1rem` — define o tamanho do texto.
+     * `box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 16px rgba(0,0,0,0.5)` — cria sombras internas ou externas para dar profundidade. */
     .logo-mark { width:34px; height:34px; background:linear-gradient(145deg,#222228,#111114); border:1px solid rgba(255,255,255,0.12); border-radius:9px; display:flex; align-items:center; justify-content:center; font-style:italic; font-weight:900; font-size:1.1rem; box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 16px rgba(0,0,0,0.5); }
+    /* Explicação didática de `.nav-links`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `gap: 2px` — define o espacamento entre itens de um layout flex ou grid.
+     * `list-style: none` — controla os marcadores e a aparência de listas. */
     .nav-links { display:flex; gap:2px; list-style:none; }
+    /* Explicação didática de `.nav-links a`:
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `text-decoration: none` — controla decorações do texto, como sublinhado.
+     * `font-size: .94rem` — define o tamanho do texto.
+     * `font-weight: 500` — define a espessura visual dos caracteres.
+     * `letter-spacing: .02em` — ajusta o espaço entre os caracteres.
+     * `padding: 7px 13px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 20px` — arredonda os cantos do elemento.
+     * `transition: color .2s, background .2s` — suaviza a mudanca de propriedades ao longo do tempo.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento. */
     .nav-links a { color:var(--dim); text-decoration:none; font-size:.94rem; font-weight:500; letter-spacing:.02em; padding:7px 13px; border-radius:20px; transition:color .2s, background .2s; cursor:pointer; }
+    /* Explicação didática de `.nav-links a:hover`:
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(255,255,255,0.05)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .nav-links a:hover { color:var(--white); background:rgba(255,255,255,0.05); }
+    /* Explicação didática de `.nav-links a.active`:
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(255,255,255,0.08)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .nav-links a.active { color:var(--white); background:rgba(255,255,255,0.08); }
+    /* Explicação didática de `.nav-cta`:
+     * `display: inline-flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `background: rgba(255,255,255,0.06)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.14)` — define largura, estilo e cor da borda.
+     * `border-radius: 30px` — arredonda os cantos do elemento.
+     * `padding: 8px 20px` — define o espaço interno entre o conteúdo e as bordas.
+     * `font-size: .92rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `backdrop-filter: blur(8px)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento.
+     * `box-shadow: inset 0 1px 0 rgba(255,255,255,0.08)` — cria sombras internas ou externas para dar profundidade.
+     * `transition: background .2s, border-color .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .nav-cta { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:30px; padding:8px 20px; font-size:.92rem; font-weight:600; color:var(--white); cursor:pointer; backdrop-filter:blur(8px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08); transition:background .2s, border-color .2s; }
+    /* Explicação didática de `.nav-cta:hover`:
+     * `background: rgba(255,255,255,0.11)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(255,255,255,0.24)` — define a cor da borda. */
     .nav-cta:hover { background:rgba(255,255,255,0.11); border-color:rgba(255,255,255,0.24); }
 
     /* ── PAGES ── */
+    /* Explicação didática de `.page`:
+     * `display: none` — define o modo de exibicao e o tipo de layout do elemento.
+     * `position: relative` — define o método de posicionamento do elemento.
+     * `z-index: 1` — define a ordem de sobreposição do elemento em relação aos demais.
+     * `min-height: 100vh` — define a altura minima do elemento.
+     * `animation: pageIn .4s ease` — associa uma animação e configura sua duracao, ritmo e repeticao. */
     .page { display:none; position:relative; z-index:1; min-height:100vh; animation:pageIn .4s ease; }
+    /* Explicação didática de `.page.active`:
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento. */
     .page.active { display:block; }
+    /* Define a entrada de uma pagina: ela comeca transparente e deslocada e termina visivel na posição normal. */
     @keyframes pageIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
 
     /* ── SHARED ── */
+    /* Explicação didática de `.sec`:
+     * `padding: 108px 56px 80px` — define o espaço interno entre o conteúdo e as bordas. */
     .sec { padding:108px 56px 80px; }
+    /* Explicação didática de `.container`:
+     * `max-width: 1160px` — limita a largura máxima do elemento.
+     * `margin: 0 auto` — define o espaço externo ao redor do elemento. */
     .container { max-width:1160px; margin:0 auto; }
+    /* Explicação didática de `.eyebrow`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `letter-spacing: .22em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 14px` — define o espaço externo abaixo do elemento.
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento. */
     .eyebrow { font-size:.78rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--green); margin-bottom:14px; display:block; }
+    /* Explicação didática de `.sec-title`:
+     * `font-size: clamp(2.2rem,5vw,3.8rem)` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: -.02em` — ajusta o espaço entre os caracteres.
+     * `line-height: .95` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `margin-bottom: 20px` — define o espaço externo abaixo do elemento. */
     .sec-title { font-size:clamp(2.2rem,5vw,3.8rem); font-weight:900; text-transform:uppercase; letter-spacing:-.02em; line-height:.95; margin-bottom:20px; }
+    /* Explicação didática de `.sec-body`:
+     * `font-size: 1.12rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.8` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `max-width: 640px` — limita a largura máxima do elemento.
+     * `margin-bottom: 52px` — define o espaço externo abaixo do elemento. */
     .sec-body { font-size:1.12rem; color:var(--dim); line-height:1.8; max-width:640px; margin-bottom:52px; }
+    /* Explicação didática de `.page-hero`:
+     * `padding: 136px 56px 52px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-bottom: 1px solid rgba(255,255,255,0.07)` — define a borda inferior. */
     .page-hero { padding:136px 56px 52px; border-bottom:1px solid rgba(255,255,255,0.07); }
+    /* Explicação didática de `.page-hero .container`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: flex-end` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `gap: 40px` — define o espacamento entre itens de um layout flex ou grid. */
     .page-hero .container { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; }
+    /* Explicação didática de `.page-hero-sub`:
+     * `font-size: 1.12rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `max-width: 420px` — limita a largura máxima do elemento.
+     * `line-height: 1.7` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .page-hero-sub { font-size:1.12rem; color:var(--dim); max-width:420px; line-height:1.7; }
 
     /* Glass card */
+    /* Explicação didática de `.gc`:
+     * `background: rgba(255,255,255,0.065)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.16)` — define largura, estilo e cor da borda.
+     * `border-radius: 20px` — arredonda os cantos do elemento.
+     * `backdrop-filter: blur(24px) saturate(1.8)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento.
+     * `-webkit-backdrop-filter: blur(24px) saturate(1.8)` — fornece a versao compatível com WebKit do efeito aplicado ao fundo.
+     * `box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(255,255,255,0.06), 0 8px 40px rgba(0,0,0,0.35)` — cria sombras internas ou externas para dar profundidade.
+     * `position: relative` — define o método de posicionamento do elemento.
+     * `overflow: hidden` — controla o conteúdo que ultrapassa os limites do elemento.
+     * `transition: border-color .25s, transform .25s, box-shadow .25s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .gc { background:rgba(255,255,255,0.065); border:1px solid rgba(255,255,255,0.16); border-radius:20px; backdrop-filter:blur(24px) saturate(1.8); -webkit-backdrop-filter:blur(24px) saturate(1.8); box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(255,255,255,0.06), 0 8px 40px rgba(0,0,0,0.35); position:relative; overflow:hidden; transition:border-color .25s, transform .25s, box-shadow .25s; }
+    /* Explicação didática de `.gc::before`:
+     * `content: ''` — gera o conteúdo textual de um pseudo-elemento.
+     * `position: absolute` — define o método de posicionamento do elemento.
+     * `inset: 0` — define simultaneamente os afastamentos em relação as quatro bordas.
+     * `border-radius: inherit` — arredonda os cantos do elemento.
+     * `background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(200,180,255,0.04) 30%, rgba(120,200,255,0.04) 60%, rgba(255,255,255,0.02) 100%)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `pointer-events: none` — controla se o elemento pode receber eventos do mouse ou toque.
+     * `z-index: 0` — define a ordem de sobreposição do elemento em relação aos demais. */
     .gc::before { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(200,180,255,0.04) 30%, rgba(120,200,255,0.04) 60%, rgba(255,255,255,0.02) 100%); pointer-events:none; z-index:0; }
+    /* Explicação didática de `.gc > *`:
+     * `position: relative` — define o método de posicionamento do elemento.
+     * `z-index: 1` — define a ordem de sobreposição do elemento em relação aos demais. */
     .gc > * { position:relative; z-index:1; }
+    /* Explicação didática de `.gc:hover`:
+     * `border-color: rgba(255,255,255,0.28)` — define a cor da borda.
+     * `transform: translateY(-3px)` — desloca, gira ou redimensiona visualmente o elemento.
+     * `box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.4), 0 20px 60px rgba(0,0,0,0.4)` — cria sombras internas ou externas para dar profundidade. */
     .gc:hover { border-color:rgba(255,255,255,0.28); transform:translateY(-3px); box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.4), 0 20px 60px rgba(0,0,0,0.4); }
 
+    /* Explicação didática de `footer`:
+     * `position: relative` — define o método de posicionamento do elemento.
+     * `z-index: 1` — define a ordem de sobreposição do elemento em relação aos demais.
+     * `border-top: 1px solid rgba(255,255,255,0.07)` — define a borda superior.
+     * `padding: 24px 56px` — define o espaço interno entre o conteúdo e as bordas.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `color: var(--muted)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: .82rem` — define o tamanho do texto.
+     * `letter-spacing: .06em` — ajusta o espaço entre os caracteres. */
     footer { position:relative; z-index:1; border-top:1px solid rgba(255,255,255,0.07); padding:24px 56px; display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:.82rem; letter-spacing:.06em; }
 
     /* Fade in */
+    /* Explicação didática de `.fi`:
+     * `opacity: 0` — controla o nivel de opacidade e transparência do elemento.
+     * `transform: translateY(20px)` — desloca, gira ou redimensiona visualmente o elemento.
+     * `transition: opacity .6s ease, transform .6s ease` — suaviza a mudanca de propriedades ao longo do tempo. */
     .fi { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+    /* Explicação didática de `.fi.v`:
+     * `opacity: 1` — controla o nivel de opacidade e transparência do elemento.
+     * `transform: none` — desloca, gira ou redimensiona visualmente o elemento. */
     .fi.v { opacity:1; transform:none; }
 
     /* Buttons */
+    /* Explicação didática de `.btn-primary`:
+     * `display: inline-flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `background: var(--white)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--black)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `font-size: .98rem` — define o tamanho do texto.
+     * `letter-spacing: .04em` — ajusta o espaço entre os caracteres.
+     * `padding: 15px 32px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 50px` — arredonda os cantos do elemento.
+     * `border: none` — define largura, estilo e cor da borda.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `box-shadow: 0 8px 28px rgba(0,0,0,0.4)` — cria sombras internas ou externas para dar profundidade.
+     * `transition: transform .2s, box-shadow .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .btn-primary { display:inline-flex; align-items:center; gap:10px; background:var(--white); color:var(--black); font-weight:700; font-size:.98rem; letter-spacing:.04em; padding:15px 32px; border-radius:50px; border:none; cursor:pointer; box-shadow:0 8px 28px rgba(0,0,0,0.4); transition:transform .2s, box-shadow .2s; }
+    /* Explicação didática de `.btn-primary:hover`:
+     * `transform: translateY(-2px)` — desloca, gira ou redimensiona visualmente o elemento.
+     * `box-shadow: 0 12px 40px rgba(255,255,255,0.18)` — cria sombras internas ou externas para dar profundidade. */
     .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(255,255,255,0.18); }
+    /* Explicação didática de `.btn-ghost`:
+     * `display: inline-flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.16)` — define largura, estilo e cor da borda.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `font-size: .98rem` — define o tamanho do texto.
+     * `padding: 15px 32px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 50px` — arredonda os cantos do elemento.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `backdrop-filter: blur(8px)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento.
+     * `transition: background .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .btn-ghost { display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.16); color:var(--white); font-weight:600; font-size:.98rem; padding:15px 32px; border-radius:50px; cursor:pointer; backdrop-filter:blur(8px); transition:background .2s; }
+    /* Explicação didática de `.btn-ghost:hover`:
+     * `background: rgba(255,255,255,0.09)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .btn-ghost:hover { background:rgba(255,255,255,0.09); }
 
     /* ════════════ HOME ════════════ */
+    /* Explicação didática de `.hero`:
+     * `min-height: 100vh` — define a altura minima do elemento.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: center` — distribui e alinha os itens no eixo principal do layout.
+     * `text-align: center` — alinha o texto dentro do elemento.
+     * `padding: 130px 40px 80px` — define o espaço interno entre o conteúdo e as bordas. */
     .hero { min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:130px 40px 80px; }
+    /* Explicação didática de `.hero-content`:
+     * `max-width: 840px` — limita a largura máxima do elemento. */
     .hero-content { max-width:840px; }
+    /* Explicação didática de `.hero-pill`:
+     * `display: inline-flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `border-radius: 30px` — arredonda os cantos do elemento.
+     * `padding: 6px 16px` — define o espaço interno entre o conteúdo e as bordas.
+     * `font-size: .73rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `letter-spacing: .1em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 36px` — define o espaço externo abaixo do elemento.
+     * `backdrop-filter: blur(8px)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento. */
     .hero-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:30px; padding:6px 16px; font-size:.73rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin-bottom:36px; backdrop-filter:blur(8px); }
+    /* Explicação didática de `.hero-pill-dot`:
+     * `width: 6px` — define a largura do elemento.
+     * `height: 6px` — define a altura do elemento.
+     * `border-radius: 50%` — arredonda os cantos do elemento.
+     * `background: var(--green)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `box-shadow: 0 0 10px var(--green)` — cria sombras internas ou externas para dar profundidade.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel. */
     .hero-pill-dot { width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); flex-shrink:0; }
+    /* Explicação didática de `.hero-title`:
+     * `font-size: clamp(3.5rem,11vw,10rem)` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `letter-spacing: -.04em` — ajusta o espaço entre os caracteres.
+     * `line-height: .88` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `margin-bottom: 28px` — define o espaço externo abaixo do elemento.
+     * `white-space: nowrap` — controla como espacos e quebras de linha sao tratados. */
     .hero-title { font-size:clamp(3.5rem,11vw,10rem); font-weight:900; letter-spacing:-.04em; line-height:.88; text-transform:uppercase; margin-bottom:28px; white-space:nowrap; }
+    /* Explicação didática de `.hero-tagline`:
+     * `font-size: clamp(1.1rem,2.4vw,1.35rem)` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-weight: 400` — define a espessura visual dos caracteres.
+     * `line-height: 1.65` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `max-width: 540px` — limita a largura máxima do elemento.
+     * `margin: 0 auto 52px` — define o espaço externo ao redor do elemento. */
     .hero-tagline { font-size:clamp(1.1rem,2.4vw,1.35rem); color:var(--dim); font-weight:400; line-height:1.65; max-width:540px; margin:0 auto 52px; }
+    /* Explicação didática de `.hero-actions`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: center` — distribui e alinha os itens no eixo principal do layout.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid.
+     * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha. */
     .hero-actions { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+    /* Explicação didática de `.stats-bar`:
+     * `border-top: 1px solid rgba(255,255,255,0.07)` — define a borda superior.
+     * `border-bottom: 1px solid rgba(255,255,255,0.07)` — define a borda inferior.
+     * `padding: 28px 56px` — define o espaço interno entre o conteúdo e as bordas.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `background: rgba(255,255,255,0.015)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `backdrop-filter: blur(12px)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento.
+     * `position: relative` — define o método de posicionamento do elemento.
+     * `z-index: 1` — define a ordem de sobreposição do elemento em relação aos demais. */
     .stats-bar { border-top:1px solid rgba(255,255,255,0.07); border-bottom:1px solid rgba(255,255,255,0.07); padding:28px 56px; display:flex; align-items:center; background:rgba(255,255,255,0.015); backdrop-filter:blur(12px); position:relative; z-index:1; }
+    /* Explicação didática de `.stat`:
+     * `flex: 1` — define como o item flexivel cresce, encolhe e ocupa espaço.
+     * `text-align: center` — alinha o texto dentro do elemento.
+     * `padding: 0 32px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-right: 1px solid rgba(255,255,255,0.07)` — define a borda direita. */
     .stat { flex:1; text-align:center; padding:0 32px; border-right:1px solid rgba(255,255,255,0.07); }
+    /* Explicação didática de `.stat:last-child`:
+     * `border-right: none` — define a borda direita. */
     .stat:last-child { border-right:none; }
+    /* Explicação didática de `.stat-num`:
+     * `font-size: 2rem` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `letter-spacing: -.03em` — ajusta o espaço entre os caracteres. */
     .stat-num { font-size:2rem; font-weight:900; letter-spacing:-.03em; }
+    /* Explicação didática de `.stat-label`:
+     * `font-size: .8rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `letter-spacing: .1em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `margin-top: 4px` — define o espaço externo acima do elemento. */
     .stat-label { font-size:.8rem; color:var(--dim); letter-spacing:.1em; text-transform:uppercase; margin-top:4px; }
+    /* Explicação didática de `.what-grid`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 16px` — define o espacamento entre itens de um layout flex ou grid. */
     .what-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    /* Explicação didática de `.what-card`:
+     * `padding: 38px` — define o espaço interno entre o conteúdo e as bordas. */
     .what-card { padding:38px; }
+    /* Explicação didática de `.what-card.big`:
+     * `grid-column: 1/-1` — define em quais colunas do grid o item se posiciona ou se estende.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 48px` — define o espacamento entre itens de um layout flex ou grid. */
     .what-card.big { grid-column:1/-1; display:flex; align-items:center; gap:48px; }
+    /* Explicação didática de `.what-card h3`:
+     * `font-size: 1.05rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .05em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 10px` — define o espaço externo abaixo do elemento. */
     .what-card h3 { font-size:1.05rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px; }
+    /* Explicação didática de `.what-card p`:
+     * `font-size: 1.02rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.8` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .what-card p { font-size:1.02rem; color:var(--dim); line-height:1.8; }
+    /* Explicação didática de `.what-icon`:
+     * `font-size: 1.8rem` — define o tamanho do texto.
+     * `margin-bottom: 16px` — define o espaço externo abaixo do elemento.
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento. */
     .what-icon { font-size:1.8rem; margin-bottom:16px; display:block; }
+    /* Explicação didática de `.app-icon`:
+     * `width: 120px` — define a largura do elemento.
+     * `height: 120px` — define a altura do elemento.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel.
+     * `background: linear-gradient(145deg,#1e1e24,#0c0c10)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 28px` — arredonda os cantos do elemento.
+     * `border: 1px solid rgba(255,255,255,0.1)` — define largura, estilo e cor da borda.
+     * `box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 64px rgba(0,0,0,0.7)` — cria sombras internas ou externas para dar profundidade.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: center` — distribui e alinha os itens no eixo principal do layout.
+     * `font-size: 3rem` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `font-style: italic` — define o estilo da fonte, como itálico.
+     * `position: relative` — define o método de posicionamento do elemento. */
     .app-icon { width:120px; height:120px; flex-shrink:0; background:linear-gradient(145deg,#1e1e24,#0c0c10); border-radius:28px; border:1px solid rgba(255,255,255,0.1); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 64px rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; font-size:3rem; font-weight:900; font-style:italic; position:relative; }
+    /* Explicação didática de `.app-icon::before`:
+     * `content: ''` — gera o conteúdo textual de um pseudo-elemento.
+     * `position: absolute` — define o método de posicionamento do elemento.
+     * `top: 0` — posiciona o elemento em relação a borda superior do contexto.
+     * `left: 0` — posiciona o elemento em relação a borda esquerda do contexto.
+     * `right: 0` — posiciona o elemento em relação a borda direita do contexto.
+     * `height: 50%` — define a altura do elemento.
+     * `border-radius: 28px 28px 50% 50%` — arredonda os cantos do elemento.
+     * `background: linear-gradient(180deg,rgba(255,255,255,0.08) 0%,transparent 100%)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .app-icon::before { content:''; position:absolute; top:0; left:0; right:0; height:50%; border-radius:28px 28px 50% 50%; background:linear-gradient(180deg,rgba(255,255,255,0.08) 0%,transparent 100%); }
 
     /* ════════════ HOW ════════════ */
+    /* Explicação didática de `.how-layout`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 56px` — define o espacamento entre itens de um layout flex ou grid.
+     * `align-items: start` — alinha os itens no eixo transversal do layout flex/grid. */
     .how-layout { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+    /* Explicação didática de `.flow-list`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 6px` — define o espacamento entre itens de um layout flex ou grid. */
     .flow-list { display:flex; flex-direction:column; gap:6px; }
+    /* Explicação didática de `.flow-item`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: flex-start` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 18px` — define o espacamento entre itens de um layout flex ou grid.
+     * `padding: 20px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 14px` — arredonda os cantos do elemento.
+     * `border: 1px solid transparent` — define largura, estilo e cor da borda.
+     * `transition: background .2s, border-color .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .flow-item { display:flex; align-items:flex-start; gap:18px; padding:20px; border-radius:14px; border:1px solid transparent; transition:background .2s, border-color .2s; }
+    /* Explicação didática de `.flow-item:hover`:
+     * `background: rgba(255,255,255,0.03)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(255,255,255,0.08)` — define a cor da borda. */
     .flow-item:hover { background:rgba(255,255,255,0.03); border-color:rgba(255,255,255,0.08); }
+    /* Explicação didática de `.flow-icon`:
+     * `width: 46px` — define a largura do elemento.
+     * `height: 46px` — define a altura do elemento.
+     * `border-radius: 12px` — arredonda os cantos do elemento.
+     * `background: rgba(255,255,255,0.06)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.10)` — define largura, estilo e cor da borda.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: center` — distribui e alinha os itens no eixo principal do layout.
+     * `font-size: 1.3rem` — define o tamanho do texto.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel. */
     .flow-icon { width:46px; height:46px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+    /* Explicação didática de `.flow-text`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 4px` — define o espacamento entre itens de um layout flex ou grid. */
     .flow-text { display:flex; flex-direction:column; gap:4px; }
+    /* Explicação didática de `.flow-sub`:
+     * `font-size: .72rem` — define o tamanho do texto.
+     * `font-weight: 800` — define a espessura visual dos caracteres.
+     * `letter-spacing: .08em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .flow-sub { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--green); }
+    /* Explicação didática de `.flow-item span.flow-desc`:
+     * `font-size: 1.02rem` — define o tamanho do texto.
+     * `font-weight: 500` — define a espessura visual dos caracteres.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.5` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .flow-item span.flow-desc { font-size:1.02rem; font-weight:500; color:var(--dim); line-height:1.5; }
+    /* Explicação didática de `.flow-item span.flow-desc strong`:
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .flow-item span.flow-desc strong { color:var(--white); font-weight:700; }
+    /* Explicação didática de `.flow-item.accent`:
+     * `border-color: rgba(95,227,161,0.2)` — define a cor da borda.
+     * `background: rgba(95,227,161,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .flow-item.accent { border-color:rgba(95,227,161,0.2); background:rgba(95,227,161,0.04); }
+    /* Explicação didática de `.flow-item.accent .flow-desc`:
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .flow-item.accent .flow-desc { color:var(--green); }
+    /* Explicação didática de `.flow-item.accent .flow-icon`:
+     * `background: rgba(95,227,161,0.10)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `border-color: rgba(95,227,161,0.25)` — define a cor da borda. */
     .flow-item.accent .flow-icon { background:rgba(95,227,161,0.10); color:var(--green); border-color:rgba(95,227,161,0.25); }
+    /* Explicação didática de `.flow-item.accent .flow-sub`:
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .flow-item.accent .flow-sub { color:var(--white); }
+    /* Explicação didática de `.flow-item`:
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `align-items: stretch` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 12px` — define o espacamento entre itens de um layout flex ou grid. */
     .flow-item { flex-direction:column; align-items:stretch; gap:12px; }
+    /* Explicação didática de `.flow-mock`:
+     * `padding: 14px 16px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: rgba(255,255,255,0.03)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.08)` — define largura, estilo e cor da borda.
+     * `border-radius: 12px` — arredonda os cantos do elemento. */
     .flow-mock { padding:14px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; }
+    /* Explicação didática de `.flow-item.accent .flow-mock`:
+     * `background: rgba(95,227,161,0.05)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(95,227,161,0.18)` — define a cor da borda. */
     .flow-item.accent .flow-mock { background:rgba(95,227,161,0.05); border-color:rgba(95,227,161,0.18); }
 
     /* mock: linha de produto */
+    /* Explicação didática de `.mock-row`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 12px` — define o espacamento entre itens de um layout flex ou grid. */
     .mock-row { display:flex; align-items:center; gap:12px; }
+    /* Explicação didática de `.mock-emoji`:
+     * `font-size: 1.5rem` — define o tamanho do texto.
+     * `width: 38px` — define a largura do elemento.
+     * `height: 38px` — define a altura do elemento.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: center` — distribui e alinha os itens no eixo principal do layout.
+     * `background: rgba(255,255,255,0.06)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 10px` — arredonda os cantos do elemento.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel. */
     .mock-emoji { font-size:1.5rem; width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.06); border-radius:10px; flex-shrink:0; }
+    /* Explicação didática de `.mock-row-info`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 2px` — define o espacamento entre itens de um layout flex ou grid.
+     * `flex: 1` — define como o item flexivel cresce, encolhe e ocupa espaço. */
     .mock-row-info { display:flex; flex-direction:column; gap:2px; flex:1; }
+    /* Explicação didática de `.mock-row-title`:
+     * `font-size: .9rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .mock-row-title { font-size:.9rem; font-weight:700; color:var(--white); }
+    /* Explicação didática de `.mock-row-sub`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .mock-row-sub { font-size:.78rem; color:var(--dim); }
+    /* Explicação didática de `.mock-badge`:
+     * `font-size: .76rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(95,227,161,0.12)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(95,227,161,0.3)` — define largura, estilo e cor da borda.
+     * `padding: 4px 10px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 20px` — arredonda os cantos do elemento. */
     .mock-badge { font-size:.76rem; font-weight:700; color:var(--green); background:rgba(95,227,161,0.12); border:1px solid rgba(95,227,161,0.3); padding:4px 10px; border-radius:20px; }
 
     /* mock: tags de ingredientes */
+    /* Explicação didática de `.mock-tags`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid. */
     .mock-tags { display:flex; flex-wrap:wrap; gap:8px; }
+    /* Explicação didática de `.mock-tag`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(255,255,255,0.06)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `padding: 6px 12px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 20px` — arredonda os cantos do elemento.
+     * `white-space: nowrap` — controla como espacos e quebras de linha sao tratados. */
     .mock-tag { font-size:.78rem; font-weight:600; color:var(--dim); background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); padding:6px 12px; border-radius:20px; white-space:nowrap; }
+    /* Explicação didática de `.mock-tag.main`:
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(255,255,255,0.09)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(255,255,255,0.2)` — define a cor da borda.
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .mock-tag.main { color:var(--white); background:rgba(255,255,255,0.09); border-color:rgba(255,255,255,0.2); font-weight:700; }
+    /* Explicação didática de `.mock-tag.small`:
+     * `font-size: .72rem` — define o tamanho do texto.
+     * `padding: 4px 10px` — define o espaço interno entre o conteúdo e as bordas. */
     .mock-tag.small { font-size:.72rem; padding:4px 10px; }
 
     /* mock: vínculo produto -> ingredientes */
+    /* Explicação didática de `.mock-link`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid.
+     * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha. */
     .mock-link { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    /* Explicação didática de `.mock-link-line`:
+     * `width: 26px` — define a largura do elemento.
+     * `height: 1px` — define a altura do elemento.
+     * `background: repeating-linear-gradient(90deg, rgba(95,227,161,0.6) 0 6px, transparent 6px 10px)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel. */
     .mock-link-line { width:26px; height:1px; background:repeating-linear-gradient(90deg, rgba(95,227,161,0.6) 0 6px, transparent 6px 10px); flex-shrink:0; }
+    /* Explicação didática de `.mock-link-targets`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `gap: 6px` — define o espacamento entre itens de um layout flex ou grid.
+     * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha. */
     .mock-link-targets { display:flex; gap:6px; flex-wrap:wrap; }
 
     /* mock: ticket de pedido */
+    /* Explicação didática de `.mock-ticket`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 6px` — define o espacamento entre itens de um layout flex ou grid.
+     * `border-left: 2px dashed rgba(255,255,255,0.18)` — define a borda esquerda.
+     * `padding-left: 14px` — define o espaço interno a esquerda do conteúdo. */
     .mock-ticket { display:flex; flex-direction:column; gap:6px; border-left:2px dashed rgba(255,255,255,0.18); padding-left:14px; }
+    /* Explicação didática de `.mock-ticket-num`:
+     * `font-size: .72rem` — define o tamanho do texto.
+     * `font-weight: 800` — define a espessura visual dos caracteres.
+     * `letter-spacing: .08em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .mock-ticket-num { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--green); }
+    /* Explicação didática de `.mock-ticket-item`:
+     * `font-size: .88rem` — define o tamanho do texto.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-weight: 500` — define a espessura visual dos caracteres. */
     .mock-ticket-item { font-size:.88rem; color:var(--white); font-weight:500; }
+    /* Explicação didática de `.mock-ticket-item strong`:
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .mock-ticket-item strong { color:var(--green); }
+    /* Explicação didática de `.mock-ticket-client`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .mock-ticket-client { font-size:.78rem; color:var(--dim); }
 
     /* mock: consulta/verificação */
+    /* Explicação didática de `.mock-scan`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid. */
     .mock-scan { display:flex; align-items:center; gap:10px; }
+    /* Explicação didática de `.mock-scan-glass`:
+     * `font-size: 1.1rem` — define o tamanho do texto.
+     * `animation: scanPulse 1.6s ease-in-out infinite` — associa uma animação e configura sua duracao, ritmo e repeticao. */
     .mock-scan-glass { font-size:1.1rem; animation:scanPulse 1.6s ease-in-out infinite; }
+    /* Define a pulsacao do indicador de consulta: opacidade e tamanho aumentam no meio e voltam ao estado inicial. */
     @keyframes scanPulse { 0%,100%{opacity:.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.15)} }
+    /* Explicação didática de `.mock-scan-label`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-style: italic` — define o estilo da fonte, como itálico. */
     .mock-scan-label { font-size:.78rem; color:var(--dim); font-style:italic; }
 
     /* mock: barra de estoque */
+    /* Explicação didática de `.mock-stock`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid. */
     .mock-stock { display:flex; flex-direction:column; gap:8px; }
+    /* Explicação didática de `.mock-stock-labels`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .mock-stock-labels { display:flex; justify-content:space-between; font-size:.78rem; color:var(--dim); }
+    /* Explicação didática de `.mock-stock-labels span:last-child`:
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .mock-stock-labels span:last-child { color:var(--green); font-weight:700; }
+    /* Explicação didática de `.mock-stock-bar`:
+     * `position: relative` — define o método de posicionamento do elemento.
+     * `height: 8px` — define a altura do elemento.
+     * `border-radius: 6px` — arredonda os cantos do elemento.
+     * `background: rgba(255,255,255,0.08)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `overflow: hidden` — controla o conteúdo que ultrapassa os limites do elemento. */
     .mock-stock-bar { position:relative; height:8px; border-radius:6px; background:rgba(255,255,255,0.08); overflow:hidden; }
+    /* Explicação didática de `.mock-stock-fill`:
+     * `position: absolute` — define o método de posicionamento do elemento.
+     * `inset: 0` — define simultaneamente os afastamentos em relação as quatro bordas.
+     * `width: 100%` — define a largura do elemento.
+     * `background: var(--green)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 6px` — arredonda os cantos do elemento.
+     * `animation: stockDrop 2.2s ease-in-out infinite` — associa uma animação e configura sua duracao, ritmo e repeticao.
+     * `transform-origin: left` — define o ponto a partir do qual uma transformacao e aplicada. */
     .mock-stock-fill { position:absolute; inset:0; width:100%; background:var(--green); border-radius:6px; animation:stockDrop 2.2s ease-in-out infinite; transform-origin:left; }
+    /* Define a animação da barra de estoque: o preenchimento diminui temporariamente e depois retorna. */
     @keyframes stockDrop { 0%,100%{width:100%} 55%,80%{width:75%} }
+    /* Explicação didática de `.compare-cards`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .compare-cards { display:flex; flex-direction:column; gap:14px; }
+    /* Explicação didática de `.cmp-card`:
+     * `padding: 26px 28px` — define o espaço interno entre o conteúdo e as bordas. */
     .cmp-card { padding:26px 28px; }
+    /* Explicação didática de `.cmp-card h4`:
+     * `font-size: .86rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .1em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 8px` — define o espaço externo abaixo do elemento. */
     .cmp-card h4 { font-size:.86rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:8px; }
+    /* Explicação didática de `.cmp-card p`:
+     * `font-size: .98rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.75` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .cmp-card p { font-size:.98rem; color:var(--dim); line-height:1.75; }
+    /* Explicação didática de `.cmp-card.good`:
+     * `border-color: rgba(95,227,161,0.2)` — define a cor da borda.
+     * `background: rgba(95,227,161,0.028)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .cmp-card.good { border-color:rgba(95,227,161,0.2); background:rgba(95,227,161,0.028); }
+    /* Explicação didática de `.cmp-card.good h4`:
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .cmp-card.good h4 { color:var(--green); }
 
     /* ════════════ FEATURES ════════════ */
+    /* Explicação didática de `.feat-grid`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: repeat(3,1fr)` — define a quantidade e a largura das colunas do grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .feat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    /* Explicação didática de `.feat-big`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid.
+     * `margin-bottom: 14px` — define o espaço externo abaixo do elemento. */
     .feat-big { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    /* Explicação didática de `.feat`:
+     * `padding: 30px 26px` — define o espaço interno entre o conteúdo e as bordas. */
     .feat { padding:30px 26px; }
+    /* Explicação didática de `.feat-big .feat`:
+     * `padding: 38px 32px` — define o espaço interno entre o conteúdo e as bordas. */
     .feat-big .feat { padding:38px 32px; }
+    /* Explicação didática de `.feat-icon`:
+     * `font-size: 1.8rem` — define o tamanho do texto.
+     * `margin-bottom: 16px` — define o espaço externo abaixo do elemento.
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento. */
     .feat-icon { font-size:1.8rem; margin-bottom:16px; display:block; }
+    /* Explicação didática de `.feat h3`:
+     * `font-size: 1rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .04em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 10px` — define o espaço externo abaixo do elemento. */
     .feat h3 { font-size:1rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px; }
+    /* Explicação didática de `.feat p`:
+     * `font-size: .96rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.72` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .feat p { font-size:.96rem; color:var(--dim); line-height:1.72; }
+    /* Explicação didática de `.feat.soon`:
+     * `border-color: rgba(255,255,255,0.08)` — define a cor da borda.
+     * `background: rgba(255,255,255,0.02)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .feat.soon { border-color:rgba(255,255,255,0.08); background:rgba(255,255,255,0.02); }
 
     /* ════════════ PRODUCTS (CADASTRO) ════════════ */
+    /* Explicação didática de `.products-layout`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1.4fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 24px` — define o espacamento entre itens de um layout flex ou grid.
+     * `align-items: start` — alinha os itens no eixo transversal do layout flex/grid. */
     .products-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:24px; align-items:start; }
+    /* Explicação didática de `.form-card`:
+     * `padding: 36px` — define o espaço interno entre o conteúdo e as bordas. */
     .form-card { padding:36px; }
+    .form-card.gc { overflow:visible; }
+    /* Explicação didática de `.form-card h3`:
+     * `font-size: .8rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .12em` — ajusta o espaço entre os caracteres.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 28px` — define o espaço externo abaixo do elemento. */
     .form-card h3 { font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--dim); margin-bottom:28px; }
+    /* Explicação didática de `.form-group`:
+     * `margin-bottom: 18px` — define o espaço externo abaixo do elemento. */
     .form-group { margin-bottom:18px; }
+    /* Explicação didática de `.form-group label`:
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento.
+     * `font-size: .74rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `letter-spacing: .08em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 8px` — define o espaço externo abaixo do elemento. */
     .form-group label { display:block; font-size:.74rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); margin-bottom:8px; }
+    /* Explicação didática de `.form-input`:
+     * `width: 100%` — define a largura do elemento.
+     * `padding: 13px 18px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `border-radius: 12px` — arredonda os cantos do elemento.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-family: 'Inter',sans-serif` — define a família tipográfica e as alternativas de fonte.
+     * `font-size: .9rem` — define o tamanho do texto.
+     * `outline: none` — remove ou define o contorno externo sem ocupar espaço no layout.
+     * `transition: border-color .2s, background .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .form-input {
       width:100%; padding:13px 18px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:12px; color:var(--white); font-family:'Inter',sans-serif; font-size:.9rem; outline:none; transition:border-color .2s, background .2s;
     }
+    /* Explicação didática de `.form-input:focus`:
+     * `border-color: rgba(255,255,255,0.32)` — define a cor da borda.
+     * `background: rgba(255,255,255,0.07)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .form-input:focus { border-color:rgba(255,255,255,0.32); background:rgba(255,255,255,0.07); }
+    /* Explicação didática de `.form-input::placeholder`:
+     * `color: rgba(255,255,255,0.22)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .form-input::placeholder { color:rgba(255,255,255,0.22); }
+    .form-input.field-error, .segment-search-input.field-error { border-color:rgba(255,107,107,0.6)!important; }
+    /* Explicação didática de `.form-row`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .segment-search-wrap { position:relative; z-index:5; }
+    .segment-search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:1rem; pointer-events:none; z-index:2; }
+    .segment-search-input { padding-left:40px!important; }
+    .segment-dropdown { position:fixed; background:rgba(14,14,17,0.98); border:1px solid rgba(255,255,255,0.14); border-radius:12px; max-height:168px; overflow-y:auto; overflow-x:hidden; z-index:9999; display:none; backdrop-filter:blur(20px) saturate(1.6); box-shadow:0 14px 32px rgba(0,0,0,0.5); box-sizing:border-box; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.22) transparent; }
+    .segment-dropdown.open { display:block; }
+    .segment-dropdown::-webkit-scrollbar { width:6px; }
+    .segment-dropdown::-webkit-scrollbar-track { background:transparent; margin:6px 0; }
+    .segment-dropdown::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.18); border-radius:10px; }
+    .segment-dropdown::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,0.32); }
+    .segment-option { display:flex; align-items:center; gap:8px; padding:8px 12px; cursor:pointer; font-size:.78rem; font-weight:600; color:var(--dim); transition:background .15s,color .15s; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .segment-option:hover { background:rgba(255,255,255,0.07); color:var(--white); }
+    .segment-option.picked { background:rgba(95,227,161,0.12); color:var(--white); }
+    .segment-option-icon { font-size:1rem; flex-shrink:0; }
+    .segment-empty { padding:12px 14px; font-size:.82rem; color:var(--muted); }
+    /* Explicação didática de `.segment-grid`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: repeat(2,1fr)` — define a quantidade e a largura das colunas do grid.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `max-height: 190px` — limita a altura máxima do elemento.
+     * `overflow-y: auto` — controla o conteúdo excedente no eixo vertical.
+     * `padding-right: 4px` — define o espaço interno a direita do conteúdo. */
     .segment-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; max-height:190px; overflow-y:auto; padding-right:4px; }
+    /* Explicação didática de `.segment-grid::-webkit-scrollbar`:
+     * `width: 4px` — define a largura do elemento. */
     .segment-grid::-webkit-scrollbar { width:4px; }
+    /* Explicação didática de `.segment-grid::-webkit-scrollbar-track`:
+     * `background: rgba(255,255,255,0.03)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 2px` — arredonda os cantos do elemento. */
     .segment-grid::-webkit-scrollbar-track { background:rgba(255,255,255,0.03); border-radius:2px; }
+    /* Explicação didática de `.segment-grid::-webkit-scrollbar-thumb`:
+     * `background: rgba(255,255,255,0.12)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 2px` — arredonda os cantos do elemento. */
     .segment-grid::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.12); border-radius:2px; }
+    /* Explicação didática de `.segment-chip`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `padding: 10px 12px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `border-radius: 10px` — arredonda os cantos do elemento.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-family: 'Inter',sans-serif` — define a família tipográfica e as alternativas de fonte.
+     * `font-size: .82rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `transition: background .18s, border-color .18s, color .18s, transform .12s` — suaviza a mudanca de propriedades ao longo do tempo.
+     * `text-align: left` — alinha o texto dentro do elemento. */
     .segment-chip { display:flex; align-items:center; gap:8px; padding:10px 12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:10px; color:var(--dim); font-family:'Inter',sans-serif; font-size:.82rem; font-weight:600; cursor:pointer; transition:background .18s, border-color .18s, color .18s, transform .12s; text-align:left; }
+    /* Explicação didática de `.segment-chip-icon`:
+     * `font-size: 1.05rem` — define o tamanho do texto.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel. */
     .segment-chip-icon { font-size:1.05rem; flex-shrink:0; }
+    /* Explicação didática de `.segment-chip:hover`:
+     * `background: rgba(255,255,255,0.08)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(255,255,255,0.22)` — define a cor da borda.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `transform: translateY(-1px)` — desloca, gira ou redimensiona visualmente o elemento. */
     .segment-chip:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.22); color:var(--white); transform:translateY(-1px); }
+    /* Explicação didática de `.segment-chip.picked`:
+     * `background: rgba(95,227,161,0.12)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(95,227,161,0.5)` — define a cor da borda.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `box-shadow: inset 0 0 0 1px rgba(95,227,161,0.25)` — cria sombras internas ou externas para dar profundidade. */
     .segment-chip.picked { background:rgba(95,227,161,0.12); border-color:rgba(95,227,161,0.5); color:var(--white); box-shadow:inset 0 0 0 1px rgba(95,227,161,0.25); }
+    /* Explicação didática de `.form-submit`:
+     * `width: 100%` — define a largura do elemento.
+     * `padding: 15px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: var(--white)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--black)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `font-size: .9rem` — define o tamanho do texto.
+     * `letter-spacing: .04em` — ajusta o espaço entre os caracteres.
+     * `border: none` — define largura, estilo e cor da borda.
+     * `border-radius: 12px` — arredonda os cantos do elemento.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `margin-top: 8px` — define o espaço externo acima do elemento.
+     * `transition: opacity .2s, transform .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .form-submit { width:100%; padding:15px; background:var(--white); color:var(--black); font-weight:700; font-size:.9rem; letter-spacing:.04em; border:none; border-radius:12px; cursor:pointer; margin-top:8px; transition:opacity .2s, transform .2s; }
+    /* Explicação didática de `.form-submit:hover`:
+     * `opacity: .9` — controla o nivel de opacidade e transparência do elemento.
+     * `transform: translateY(-1px)` — desloca, gira ou redimensiona visualmente o elemento. */
     .form-submit:hover { opacity:.9; transform:translateY(-1px); }
+    /* Explicação didática de `.form-msg`:
+     * `display: none` — define o modo de exibicao e o tipo de layout do elemento.
+     * `margin-top: 14px` — define o espaço externo acima do elemento.
+     * `padding: 12px 18px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 10px` — arredonda os cantos do elemento.
+     * `font-size: .84rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres. */
     .form-msg { display:none; margin-top:14px; padding:12px 18px; border-radius:10px; font-size:.84rem; font-weight:600; }
+    /* Explicação didática de `.form-msg.success`:
+     * `background: rgba(95,227,161,0.1)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(95,227,161,0.25)` — define largura, estilo e cor da borda.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .form-msg.success { background:rgba(95,227,161,0.1); border:1px solid rgba(95,227,161,0.25); color:var(--green); }
+    /* Explicação didática de `.form-msg.error`:
+     * `background: rgba(255,90,90,0.1)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,90,90,0.3)` — define largura, estilo e cor da borda.
+     * `color: #ff8080` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .form-msg.error { background:rgba(255,90,90,0.1); border:1px solid rgba(255,90,90,0.3); color:#ff8080; }
 
     /* product list panel */
+    /* Explicação didática de `.prod-panel`:
+     * `padding: 28px` — define o espaço interno entre o conteúdo e as bordas. */
     .prod-panel { padding:28px; }
+    /* Explicação didática de `.prod-panel-header`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `margin-bottom: 22px` — define o espaço externo abaixo do elemento. */
     .prod-panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+    /* Explicação didática de `.prod-panel-header h3`:
+     * `font-size: .8rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .12em` — ajusta o espaço entre os caracteres.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .prod-panel-header h3 { font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--dim); }
+    /* Explicação didática de `.prod-count`:
+     * `background: rgba(255,255,255,0.08)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 20px` — arredonda os cantos do elemento.
+     * `padding: 4px 12px` — define o espaço interno entre o conteúdo e as bordas.
+     * `font-size: .74rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .prod-count { background:rgba(255,255,255,0.08); border-radius:20px; padding:4px 12px; font-size:.74rem; font-weight:700; }
+    /* Explicação didática de `.prod-list`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `max-height: 480px` — limita a altura máxima do elemento.
+     * `overflow-y: auto` — controla o conteúdo excedente no eixo vertical.
+     * `padding-right: 4px` — define o espaço interno a direita do conteúdo. */
     .prod-list { display:flex; flex-direction:column; gap:10px; max-height:480px; overflow-y:auto; padding-right:4px; }
+    /* Explicação didática de `.prod-list::-webkit-scrollbar`:
+     * `width: 4px` — define a largura do elemento. */
     .prod-list::-webkit-scrollbar { width:4px; }
+    /* Explicação didática de `.prod-list::-webkit-scrollbar-track`:
+     * `background: rgba(255,255,255,0.03)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 2px` — arredonda os cantos do elemento. */
     .prod-list::-webkit-scrollbar-track { background:rgba(255,255,255,0.03); border-radius:2px; }
+    /* Explicação didática de `.prod-list::-webkit-scrollbar-thumb`:
+     * `background: rgba(255,255,255,0.12)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 2px` — arredonda os cantos do elemento. */
     .prod-list::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.12); border-radius:2px; }
+    /* Explicação didática de `.prod-item`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `padding: 16px 20px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.08)` — define largura, estilo e cor da borda.
+     * `border-radius: 12px` — arredonda os cantos do elemento.
+     * `transition: border-color .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .prod-item { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; transition:border-color .2s; }
+    /* Explicação didática de `.prod-item:hover`:
+     * `border-color: rgba(255,255,255,0.16)` — define a cor da borda. */
     .prod-item:hover { border-color:rgba(255,255,255,0.16); }
+    /* Explicação didática de `.prod-item-info`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 4px` — define o espacamento entre itens de um layout flex ou grid. */
     .prod-item-info { display:flex; flex-direction:column; gap:4px; }
+    /* Explicação didática de `.prod-item-name`:
+     * `font-size: .92rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .prod-item-name { font-size:.92rem; font-weight:700; }
+    /* Explicação didática de `.prod-item-cat`:
+     * `font-size: .74rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `letter-spacing: .04em` — ajusta o espaço entre os caracteres. */
     .prod-item-cat { font-size:.74rem; color:var(--dim); letter-spacing:.04em; }
+    /* Explicação didática de `.prod-item-right`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 16px` — define o espacamento entre itens de um layout flex ou grid. */
     .prod-item-right { display:flex; align-items:center; gap:16px; }
+    /* Explicação didática de `.prod-item-price`:
+     * `font-size: .95rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .prod-item-price { font-size:.95rem; font-weight:700; }
+    /* Explicação didática de `.prod-item-qty`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(255,255,255,0.06)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `padding: 4px 10px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 8px` — arredonda os cantos do elemento. */
     .prod-item-qty { font-size:.78rem; color:var(--dim); background:rgba(255,255,255,0.06); padding:4px 10px; border-radius:8px; }
+    /* Explicação didática de `.prod-item-del`:
+     * `background: none` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: none` — define largura, estilo e cor da borda.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `color: rgba(255,255,255,0.25)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: 1rem` — define o tamanho do texto.
+     * `transition: color .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .prod-item-del { background:none; border:none; cursor:pointer; color:rgba(255,255,255,0.25); font-size:1rem; transition:color .2s; }
+    /* Explicação didática de `.prod-item-del:hover`:
+     * `color: var(--red)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .prod-item-del:hover { color:var(--red); }
+    /* Explicação didática de `.prod-empty`:
+     * `text-align: center` — alinha o texto dentro do elemento.
+     * `padding: 48px 0` — define o espaço interno entre o conteúdo e as bordas.
+     * `color: rgba(255,255,255,0.2)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: .88rem` — define o tamanho do texto. */
     .prod-empty { text-align:center; padding:48px 0; color:rgba(255,255,255,0.2); font-size:.88rem; }
 
     /* ════════════ SISTEMA (APP SEPARADO) ════════════ */
+    /* Explicação didática de `.sys-shell`:
+     * `border: 1px solid rgba(255,255,255,0.14)` — define largura, estilo e cor da borda.
+     * `border-radius: 26px` — arredonda os cantos do elemento.
+     * `background: rgba(255,255,255,0.03)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `overflow: hidden` — controla o conteúdo que ultrapassa os limites do elemento. */
     .sys-shell { border:1px solid rgba(255,255,255,0.14); border-radius:26px; background:rgba(255,255,255,0.03); overflow:hidden; }
+    /* Explicação didática de `.sys-topbar`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `gap: 20px` — define o espacamento entre itens de um layout flex ou grid.
+     * `padding: 22px 30px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-bottom: 1px solid rgba(255,255,255,0.1)` — define a borda inferior.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha. */
     .sys-topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 30px; border-bottom:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); flex-wrap:wrap; }
+    /* Explicação didática de `.sys-brand`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `letter-spacing: .04em` — ajusta o espaço entre os caracteres.
+     * `font-size: .95rem` — define o tamanho do texto. */
     .sys-brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.04em; font-size:.95rem; }
+    /* Explicação didática de `.sys-brand .logo-mark`:
+     * `width: 28px` — define a largura do elemento.
+     * `height: 28px` — define a altura do elemento.
+     * `font-size: .9rem` — define o tamanho do texto. */
     .sys-brand .logo-mark { width:28px; height:28px; font-size:.9rem; }
+    /* Explicação didática de `.sys-brand-tag`:
+     * `font-size: .68rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `letter-spacing: .14em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(95,227,161,0.08)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(95,227,161,0.2)` — define largura, estilo e cor da borda.
+     * `padding: 4px 10px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 20px` — arredonda os cantos do elemento.
+     * `margin-left: 8px` — define o espaço externo a esquerda do elemento. */
     .sys-brand-tag { font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--green); background:rgba(95,227,161,0.08); border:1px solid rgba(95,227,161,0.2); padding:4px 10px; border-radius:20px; margin-left:8px; }
+    /* Explicação didática de `.sys-tabs`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `gap: 4px` — define o espacamento entre itens de um layout flex ou grid.
+     * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha.
+     * `background: rgba(255,255,255,0.03)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.08)` — define largura, estilo e cor da borda.
+     * `border-radius: 16px` — arredonda os cantos do elemento.
+     * `padding: 5px` — define o espaço interno entre o conteúdo e as bordas. */
     .sys-tabs { display:flex; gap:4px; flex-wrap:wrap; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:5px; }
+    /* Explicação didática de `.sys-tab`:
+     * `border: none` — define largura, estilo e cor da borda.
+     * `background: transparent` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-family: 'Inter',sans-serif` — define a família tipográfica e as alternativas de fonte.
+     * `font-size: .8rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `letter-spacing: .02em` — ajusta o espaço entre os caracteres.
+     * `padding: 9px 16px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 11px` — arredonda os cantos do elemento.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `transition: background .2s,color .2s` — suaviza a mudanca de propriedades ao longo do tempo.
+     * `white-space: nowrap` — controla como espacos e quebras de linha sao tratados. */
     .sys-tab { border:none; background:transparent; color:var(--dim); font-family:'Inter',sans-serif; font-size:.8rem; font-weight:600; letter-spacing:.02em; padding:9px 16px; border-radius:11px; cursor:pointer; transition:background .2s,color .2s; white-space:nowrap; }
+    /* Explicação didática de `.sys-tab:hover`:
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .sys-tab:hover { color:var(--white); }
+    /* Explicação didática de `.sys-tab.active`:
+     * `background: rgba(255,255,255,0.12)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .sys-tab.active { background:rgba(255,255,255,0.12); color:var(--white); }
+    /* Explicação didática de `.sys-body`:
+     * `padding: 36px` — define o espaço interno entre o conteúdo e as bordas. */
     .sys-body { padding:36px; }
+    /* Explicação didática de `.sys-view`:
+     * `display: none` — define o modo de exibicao e o tipo de layout do elemento. */
     .sys-view { display:none; }
+    /* Explicação didática de `.sys-view.active`:
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento.
+     * `animation: pageIn .35s ease` — associa uma animação e configura sua duracao, ritmo e repeticao. */
     .sys-view.active { display:block; animation:pageIn .35s ease; }
+    /* Explicação didática de `.sys-view-head`:
+     * `margin-bottom: 26px` — define o espaço externo abaixo do elemento. */
     .sys-view-head { margin-bottom:26px; }
+    /* Explicação didática de `.sys-view-head h2`:
+     * `font-size: 1.5rem` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: -.02em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 8px` — define o espaço externo abaixo do elemento. */
     .sys-view-head h2 { font-size:1.5rem; font-weight:900; text-transform:uppercase; letter-spacing:-.02em; margin-bottom:8px; }
+    /* Explicação didática de `.sys-view-head p`:
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: .88rem` — define o tamanho do texto.
+     * `max-width: 520px` — limita a largura máxima do elemento.
+     * `line-height: 1.7` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .sys-view-head p { color:var(--dim); font-size:.88rem; max-width:520px; line-height:1.7; }
 
     /* Cadastro empreendedor */
+    /* Explicação didática de `.founder-layout`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 24px` — define o espacamento entre itens de um layout flex ou grid.
+     * `margin-bottom: 14px` — define o espaço externo abaixo do elemento. */
     .founder-layout { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:14px; }
+    /* Explicação didática de `.divider-label`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid.
+     * `margin: 34px 0 20px` — define o espaço externo ao redor do elemento.
+     * `color: var(--muted)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: .7rem` — define o tamanho do texto.
+     * `font-weight: 800` — define a espessura visual dos caracteres.
+     * `letter-spacing: .16em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas. */
     .divider-label { display:flex; align-items:center; gap:14px; margin:34px 0 20px; color:var(--muted); font-size:.7rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    /* Explicação didática de `.divider-label::before,.divider-label::after`:
+     * `content: ''` — gera o conteúdo textual de um pseudo-elemento.
+     * `flex: 1` — define como o item flexivel cresce, encolhe e ocupa espaço.
+     * `height: 1px` — define a altura do elemento.
+     * `background: rgba(255,255,255,0.08)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .divider-label::before,.divider-label::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.08); }
 
     /* Loja (clientes) */
+    /* Explicação didática de `.store-grid`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: repeat(3,1fr)` — define a quantidade e a largura das colunas do grid.
+     * `gap: 16px` — define o espacamento entre itens de um layout flex ou grid. */
     .store-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    /* Explicação didática de `.store-card`:
+     * `padding: 24px` — define o espaço interno entre o conteúdo e as bordas.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 12px` — define o espacamento entre itens de um layout flex ou grid. */
     .store-card { padding:24px; display:flex; flex-direction:column; gap:12px; }
+    /* Explicação didática de `.store-card-top`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: flex-start` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid. */
     .store-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+    /* Explicação didática de `.store-card-cat`:
+     * `font-size: .66rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `letter-spacing: .1em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `background: rgba(255,255,255,0.06)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `padding: 4px 10px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 20px` — arredonda os cantos do elemento. */
     .store-card-cat { font-size:.66rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); background:rgba(255,255,255,0.06); padding:4px 10px; border-radius:20px; }
+    /* Explicação didática de `.store-card-name`:
+     * `font-size: 1rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .store-card-name { font-size:1rem; font-weight:700; }
+    /* Explicação didática de `.store-card-price`:
+     * `font-size: 1.25rem` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `letter-spacing: -.02em` — ajusta o espaço entre os caracteres. */
     .store-card-price { font-size:1.25rem; font-weight:900; letter-spacing:-.02em; }
+    /* Explicação didática de `.store-card-stock`:
+     * `font-size: .76rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .store-card-stock { font-size:.76rem; color:var(--dim); }
+    /* Explicação didática de `.store-card-stock.low`:
+     * `color: var(--red)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .store-card-stock.low { color:var(--red); }
+    /* Explicação didática de `.store-buy-row`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `margin-top: auto` — define o espaço externo acima do elemento.
+     * `padding-top: 6px` — define o espaço interno acima do conteúdo. */
     .store-buy-row { display:flex; gap:8px; margin-top:auto; padding-top:6px; }
+    /* Explicação didática de `.store-qty`:
+     * `width: 60px` — define a largura do elemento.
+     * `padding: 11px 10px` — define o espaço interno entre o conteúdo e as bordas.
+     * `text-align: center` — alinha o texto dentro do elemento.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `border-radius: 10px` — arredonda os cantos do elemento.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-family: 'Inter',sans-serif` — define a família tipográfica e as alternativas de fonte.
+     * `font-size: .86rem` — define o tamanho do texto. */
     .store-qty { width:60px; padding:11px 10px; text-align:center; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:10px; color:var(--white); font-family:'Inter',sans-serif; font-size:.86rem; }
+    /* Explicação didática de `.store-buy-btn`:
+     * `flex: 1` — define como o item flexivel cresce, encolhe e ocupa espaço.
+     * `background: var(--white)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--black)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `border: none` — define largura, estilo e cor da borda.
+     * `border-radius: 10px` — arredonda os cantos do elemento.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `font-size: .82rem` — define o tamanho do texto.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento.
+     * `transition: opacity .2s, transform .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .store-buy-btn { flex:1; background:var(--white); color:var(--black); border:none; border-radius:10px; font-weight:700; font-size:.82rem; cursor:pointer; transition:opacity .2s, transform .2s; }
+    /* Explicação didática de `.store-buy-btn:hover`:
+     * `opacity: .9` — controla o nivel de opacidade e transparência do elemento.
+     * `transform: translateY(-1px)` — desloca, gira ou redimensiona visualmente o elemento. */
     .store-buy-btn:hover { opacity:.9; transform:translateY(-1px); }
+    /* Explicação didática de `.store-buy-btn:disabled`:
+     * `opacity: .3` — controla o nivel de opacidade e transparência do elemento.
+     * `cursor: not-allowed` — define o formato do cursor sobre o elemento.
+     * `transform: none` — desloca, gira ou redimensiona visualmente o elemento. */
     .store-buy-btn:disabled { opacity:.3; cursor:not-allowed; transform:none; }
+    /* Explicação didática de `.store-empty`:
+     * `text-align: center` — alinha o texto dentro do elemento.
+     * `padding: 60px 0` — define o espaço interno entre o conteúdo e as bordas.
+     * `color: rgba(255,255,255,0.2)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: .88rem` — define o tamanho do texto.
+     * `grid-column: 1/-1` — define em quais colunas do grid o item se posiciona ou se estende. */
     .store-empty { text-align:center; padding:60px 0; color:rgba(255,255,255,0.2); font-size:.88rem; grid-column:1/-1; }
+    /* Explicação didática de `.cart-toast`:
+     * `display: none` — define o modo de exibicao e o tipo de layout do elemento.
+     * `margin-top: 20px` — define o espaço externo acima do elemento.
+     * `padding: 14px 20px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 12px` — arredonda os cantos do elemento.
+     * `font-size: .84rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `background: rgba(95,227,161,0.1)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(95,227,161,0.25)` — define largura, estilo e cor da borda.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .cart-toast { display:none; margin-top:20px; padding:14px 20px; border-radius:12px; font-size:.84rem; font-weight:600; background:rgba(95,227,161,0.1); border:1px solid rgba(95,227,161,0.25); color:var(--green); }
 
     /* Vendas / histórico */
+    /* Explicação didática de `.sales-list`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `max-height: 340px` — limita a altura máxima do elemento.
+     * `overflow-y: auto` — controla o conteúdo excedente no eixo vertical.
+     * `padding-right: 4px` — define o espaço interno a direita do conteúdo. */
     .sales-list { display:flex; flex-direction:column; gap:8px; max-height:340px; overflow-y:auto; padding-right:4px; }
+    /* Explicação didática de `.sale-row`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `padding: 13px 18px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: rgba(255,255,255,0.035)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.08)` — define largura, estilo e cor da borda.
+     * `border-radius: 12px` — arredonda os cantos do elemento.
+     * `font-size: .84rem` — define o tamanho do texto. */
     .sale-row { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.08); border-radius:12px; font-size:.84rem; }
+    /* Explicação didática de `.sale-row-l`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 2px` — define o espacamento entre itens de um layout flex ou grid. */
     .sale-row-l { display:flex; flex-direction:column; gap:2px; }
+    /* Explicação didática de `.sale-row-name`:
+     * `font-weight: 700` — define a espessura visual dos caracteres. */
     .sale-row-name { font-weight:700; }
+    /* Explicação didática de `.sale-row-meta`:
+     * `font-size: .72rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .sale-row-meta { font-size:.72rem; color:var(--dim); }
+    /* Explicação didática de `.sale-row-total`:
+     * `font-weight: 800` — define a espessura visual dos caracteres.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .sale-row-total { font-weight:800; color:var(--green); }
+    /* Explicação didática de `.sales-empty`:
+     * `text-align: center` — alinha o texto dentro do elemento.
+     * `padding: 36px 0` — define o espaço interno entre o conteúdo e as bordas.
+     * `color: rgba(255,255,255,0.2)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: .86rem` — define o tamanho do texto. */
     .sales-empty { text-align:center; padding:36px 0; color:rgba(255,255,255,0.2); font-size:.86rem; }
 
     /* Suporte */
+    /* Explicação didática de `.support-layout`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 24px` — define o espacamento entre itens de um layout flex ou grid. */
     .support-layout { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    /* Explicação didática de `.faq-item`:
+     * `padding: 20px 24px` — define o espaço interno entre o conteúdo e as bordas.
+     * `cursor: pointer` — define o formato do cursor sobre o elemento. */
     .faq-item { padding:20px 24px; cursor:pointer; }
+    /* Explicação didática de `.faq-q`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `font-size: .9rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .faq-q { display:flex; align-items:center; justify-content:space-between; font-size:.9rem; font-weight:700; gap:14px; }
+    /* Explicação didática de `.faq-q .faq-plus`:
+     * `font-size: 1.1rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `transition: transform .2s` — suaviza a mudanca de propriedades ao longo do tempo.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel. */
     .faq-q .faq-plus { font-size:1.1rem; color:var(--dim); transition:transform .2s; flex-shrink:0; }
+    /* Explicação didática de `.faq-item.open .faq-plus`:
+     * `transform: rotate(45deg)` — desloca, gira ou redimensiona visualmente o elemento. */
     .faq-item.open .faq-plus { transform:rotate(45deg); }
+    /* Explicação didática de `.faq-a`:
+     * `max-height: 0` — limita a altura máxima do elemento.
+     * `overflow: hidden` — controla o conteúdo que ultrapassa os limites do elemento.
+     * `transition: max-height .3s ease` — suaviza a mudanca de propriedades ao longo do tempo. */
     .faq-a { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+    /* Explicação didática de `.faq-item.open .faq-a`:
+     * `max-height: 200px` — limita a altura máxima do elemento. */
     .faq-item.open .faq-a { max-height:200px; }
+    /* Explicação didática de `.faq-a p`:
+     * `padding-top: 12px` — define o espaço interno acima do conteúdo.
+     * `font-size: .84rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.7` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .faq-a p { padding-top:12px; font-size:.84rem; color:var(--dim); line-height:1.7; }
+    /* Explicação didática de `.faq-stack`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid. */
     .faq-stack { display:flex; flex-direction:column; gap:10px; }
+    /* Explicação didática de `.support-channels`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `margin-top: 20px` — define o espaço externo acima do elemento. */
     .support-channels { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
 
     /* Sobre nós (dentro do sistema) */
+    /* Explicação didática de `.aboutus-grid`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .aboutus-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+    /* Explicação didática de `.aboutus-card`:
+     * `padding: 26px` — define o espaço interno entre o conteúdo e as bordas. */
     .aboutus-card { padding:26px; }
+    /* Explicação didática de `.aboutus-card h4`:
+     * `font-size: .86rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .04em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 10px` — define o espaço externo abaixo do elemento. */
     .aboutus-card h4 { font-size:.86rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px; }
+    /* Explicação didática de `.aboutus-card p`:
+     * `font-size: .84rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.75` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .aboutus-card p { font-size:.84rem; color:var(--dim); line-height:1.75; }
 
+    /* Aplica os estilos internos somente em telas de até 900 px, reorganizando a interface para dispositivos menores. */
     @media(max-width:900px) {
+      /* Explicação didática de `.sys-body`:
+       * `padding: 24px` — define o espaço interno entre o conteúdo e as bordas. */
       .sys-body { padding:24px; }
+      /* Explicação didática de `.founder-layout,.store-grid,.support-layout,.aboutus-grid`:
+       * `grid-template-columns: 1fr` — define a quantidade e a largura das colunas do grid. */
       .founder-layout,.store-grid,.support-layout,.aboutus-grid { grid-template-columns:1fr; }
+      /* Explicação didática de `.sys-topbar`:
+       * `padding: 18px 20px` — define o espaço interno entre o conteúdo e as bordas. */
       .sys-topbar { padding:18px 20px; }
     }
 
     /* ════════════ DASHBOARD ════════════ */
+    /* Explicação didática de `.dash-grid`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: repeat(4,1fr)` — define a quantidade e a largura das colunas do grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid.
+     * `margin-bottom: 14px` — define o espaço externo abaixo do elemento. */
     .dash-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:14px; }
+    /* Explicação didática de `.dash-stat-card`:
+     * `padding: 28px` — define o espaço interno entre o conteúdo e as bordas. */
     .dash-stat-card { padding:28px; }
+    /* Explicação didática de `.dash-stat-card .ds-label`:
+     * `font-size: .7rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `letter-spacing: .12em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 10px` — define o espaço externo abaixo do elemento.
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento. */
     .dash-stat-card .ds-label { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin-bottom:10px; display:block; }
+    /* Explicação didática de `.dash-stat-card .ds-val`:
+     * `font-size: 2.2rem` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `letter-spacing: -.03em` — ajusta o espaço entre os caracteres. */
     .dash-stat-card .ds-val { font-size:2.2rem; font-weight:900; letter-spacing:-.03em; }
+    /* Explicação didática de `.dash-stat-card .ds-sub`:
+     * `font-size: .76rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-top: 6px` — define o espaço externo acima do elemento. */
     .dash-stat-card .ds-sub { font-size:.76rem; color:var(--dim); margin-top:6px; }
+    /* Explicação didática de `.dash-stat-card .ds-trend`:
+     * `display: inline-flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 4px` — define o espacamento entre itens de um layout flex ou grid.
+     * `font-size: .74rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `padding: 3px 10px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-radius: 20px` — arredonda os cantos do elemento.
+     * `margin-top: 8px` — define o espaço externo acima do elemento. */
     .dash-stat-card .ds-trend { display:inline-flex; align-items:center; gap:4px; font-size:.74rem; font-weight:700; padding:3px 10px; border-radius:20px; margin-top:8px; }
+    /* Explicação didática de `.dash-stat-card .ds-trend.up`:
+     * `background: rgba(95,227,161,0.1)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .dash-stat-card .ds-trend.up { background:rgba(95,227,161,0.1); color:var(--green); }
+    /* Explicação didática de `.dash-stat-card .ds-trend.warn`:
+     * `background: rgba(255,200,80,0.1)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `color: #ffc850` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .dash-stat-card .ds-trend.warn { background:rgba(255,200,80,0.1); color:#ffc850; }
 
+    /* Explicação didática de `.dash-bottom`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1.4fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .dash-bottom { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+    /* Explicação didática de `.dash-chart-card`:
+     * `padding: 28px` — define o espaço interno entre o conteúdo e as bordas. */
     .dash-chart-card { padding:28px; }
+    /* Explicação didática de `.dash-chart-card h4`:
+     * `font-size: .76rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .1em` — ajusta o espaço entre os caracteres.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 24px` — define o espaço externo abaixo do elemento. */
     .dash-chart-card h4 { font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--dim); margin-bottom:24px; }
+    /* Explicação didática de `.bar-chart`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: flex-end` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `height: 140px` — define a altura do elemento. */
     .bar-chart { display:flex; align-items:flex-end; gap:10px; height:140px; }
+    /* Explicação didática de `.bar-wrap`:
+     * `flex: 1` — define como o item flexivel cresce, encolhe e ocupa espaço.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 6px` — define o espacamento entre itens de um layout flex ou grid.
+     * `height: 100%` — define a altura do elemento.
+     * `justify-content: flex-end` — distribui e alinha os itens no eixo principal do layout. */
     .bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; }
+    /* Explicação didática de `.bar`:
+     * `width: 100%` — define a largura do elemento.
+     * `border-radius: 6px 6px 0 0` — arredonda os cantos do elemento.
+     * `background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.15) 100%)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `transition: height .6s cubic-bezier(.22,.68,0,1.2)` — suaviza a mudanca de propriedades ao longo do tempo. */
     .bar { width:100%; border-radius:6px 6px 0 0; background:linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.15) 100%); transition:height .6s cubic-bezier(.22,.68,0,1.2); }
+    /* Explicação didática de `.bar.accent`:
+     * `background: linear-gradient(180deg, var(--green) 0%, rgba(95,227,161,0.4) 100%)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .bar.accent { background:linear-gradient(180deg, var(--green) 0%, rgba(95,227,161,0.4) 100%); }
+    /* Explicação didática de `.bar-lbl`:
+     * `font-size: .68rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .bar-lbl { font-size:.68rem; color:var(--dim); }
+    /* Explicação didática de `.dash-stock-card`:
+     * `padding: 28px` — define o espaço interno entre o conteúdo e as bordas. */
     .dash-stock-card { padding:28px; }
+    /* Explicação didática de `.dash-stock-card h4`:
+     * `font-size: .76rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .1em` — ajusta o espaço entre os caracteres.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 18px` — define o espaço externo abaixo do elemento. */
     .dash-stock-card h4 { font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--dim); margin-bottom:18px; }
+    /* Explicação didática de `.stock-row`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `padding: 12px 0` — define o espaço interno entre o conteúdo e as bordas.
+     * `border-bottom: 1px solid rgba(255,255,255,0.06)` — define a borda inferior. */
     .stock-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+    /* Explicação didática de `.stock-row:last-child`:
+     * `border-bottom: none` — define a borda inferior. */
     .stock-row:last-child { border-bottom:none; }
+    /* Explicação didática de `.stock-name`:
+     * `font-size: .86rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres. */
     .stock-name { font-size:.86rem; font-weight:600; }
+    /* Explicação didática de `.stock-bar-wrap`:
+     * `flex: 1` — define como o item flexivel cresce, encolhe e ocupa espaço.
+     * `margin: 0 16px` — define o espaço externo ao redor do elemento.
+     * `height: 5px` — define a altura do elemento.
+     * `background: rgba(255,255,255,0.07)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-radius: 3px` — arredonda os cantos do elemento. */
     .stock-bar-wrap { flex:1; margin:0 16px; height:5px; background:rgba(255,255,255,0.07); border-radius:3px; }
+    /* Explicação didática de `.stock-bar-fill`:
+     * `height: 100%` — define a altura do elemento.
+     * `border-radius: 3px` — arredonda os cantos do elemento.
+     * `background: rgba(255,255,255,0.35)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .stock-bar-fill { height:100%; border-radius:3px; background:rgba(255,255,255,0.35); }
+    /* Explicação didática de `.stock-bar-fill.low`:
+     * `background: var(--red)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .stock-bar-fill.low { background:var(--red); }
+    /* Explicação didática de `.stock-bar-fill.ok`:
+     * `background: var(--green)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .stock-bar-fill.ok { background:var(--green); }
+    /* Explicação didática de `.stock-val`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .stock-val { font-size:.78rem; color:var(--dim); }
 
     /* ════════════ TECH ════════════ */
+    /* Explicação didática de `.tech-stack`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .tech-stack { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    /* Explicação didática de `.tech-card`:
+     * `padding: 34px` — define o espaço interno entre o conteúdo e as bordas. */
     .tech-card { padding:34px; }
+    /* Explicação didática de `.tech-card-icon`:
+     * `font-size: 2.2rem` — define o tamanho do texto.
+     * `margin-bottom: 18px` — define o espaço externo abaixo do elemento.
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento. */
     .tech-card-icon { font-size:2.2rem; margin-bottom:18px; display:block; }
+    /* Explicação didática de `.tech-card h3`:
+     * `font-size: .95rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .04em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 10px` — define o espaço externo abaixo do elemento. */
     .tech-card h3 { font-size:.95rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px; }
+    /* Explicação didática de `.tech-card p`:
+     * `font-size: .86rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.75` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .tech-card p { font-size:.86rem; color:var(--dim); line-height:1.75; }
+    /* Explicação didática de `.tech-tag`:
+     * `display: inline-block` — define o modo de exibicao e o tipo de layout do elemento.
+     * `margin-top: 14px` — define o espaço externo acima do elemento.
+     * `background: rgba(255,255,255,0.06)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `border-radius: 20px` — arredonda os cantos do elemento.
+     * `padding: 4px 14px` — define o espaço interno entre o conteúdo e as bordas.
+     * `font-size: .7rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `letter-spacing: .06em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas. */
     .tech-tag { display:inline-block; margin-top:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:4px 14px; font-size:.7rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+    /* Explicação didática de `.tech-future`:
+     * `padding: 32px` — define o espaço interno entre o conteúdo e as bordas.
+     * `margin-top: 0` — define o espaço externo acima do elemento. */
     .tech-future { padding:32px; margin-top:0; }
+    /* Explicação didática de `.tech-future h3`:
+     * `font-size: .8rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .1em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 16px` — define o espaço externo abaixo do elemento. */
     .tech-future h3 { font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; margin-bottom:16px; }
+    /* Explicação didática de `.future-items`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha. */
     .future-items { display:flex; gap:10px; flex-wrap:wrap; }
+    /* Explicação didática de `.future-tag`:
+     * `display: inline-flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.10)` — define largura, estilo e cor da borda.
+     * `border-radius: 30px` — arredonda os cantos do elemento.
+     * `padding: 9px 18px` — define o espaço interno entre o conteúdo e as bordas.
+     * `font-size: .8rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .future-tag { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.10); border-radius:30px; padding:9px 18px; font-size:.8rem; font-weight:600; color:var(--dim); }
+    /* Explicação didática de `.future-tag .dot`:
+     * `width: 6px` — define a largura do elemento.
+     * `height: 6px` — define a altura do elemento.
+     * `border-radius: 50%` — arredonda os cantos do elemento.
+     * `background: rgba(255,255,255,0.35)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `flex-shrink: 0` — controla quanto o item pode encolher para caber no espaço disponivel. */
     .future-tag .dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.35); flex-shrink:0; }
+    /* Explicação didática de `.timeline-steps`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `gap: 0` — define o espacamento entre itens de um layout flex ou grid. */
     .timeline-steps { display:flex; gap:0; }
+    /* Explicação didática de `.ts`:
+     * `flex: 1` — define como o item flexivel cresce, encolhe e ocupa espaço.
+     * `padding: 22px 18px` — define o espaço interno entre o conteúdo e as bordas.
+     * `border: 1px solid rgba(255,255,255,0.08)` — define largura, estilo e cor da borda.
+     * `background: rgba(255,255,255,0.025)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente. */
     .ts { flex:1; padding:22px 18px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.025); }
+    /* Explicação didática de `.ts:first-child`:
+     * `border-radius: 14px 0 0 14px` — arredonda os cantos do elemento. */
     .ts:first-child { border-radius:14px 0 0 14px; }
+    /* Explicação didática de `.ts:last-child`:
+     * `border-radius: 0 14px 14px 0` — arredonda os cantos do elemento.
+     * `border-left: none` — define a borda esquerda. */
     .ts:last-child { border-radius:0 14px 14px 0; border-left:none; }
+    /* Explicação didática de `.ts:not(:first-child):not(:last-child)`:
+     * `border-left: none` — define a borda esquerda. */
     .ts:not(:first-child):not(:last-child) { border-left:none; }
+    /* Explicação didática de `.ts-label`:
+     * `font-size: .63rem` — define o tamanho do texto.
+     * `font-weight: 800` — define a espessura visual dos caracteres.
+     * `letter-spacing: .14em` — ajusta o espaço entre os caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `color: var(--muted)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 6px` — define o espaço externo abaixo do elemento. */
     .ts-label { font-size:.63rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+    /* Explicação didática de `.ts-title`:
+     * `font-size: .88rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `margin-bottom: 5px` — define o espaço externo abaixo do elemento. */
     .ts-title { font-size:.88rem; font-weight:700; margin-bottom:5px; }
+    /* Explicação didática de `.ts-body`:
+     * `font-size: .78rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.55` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .ts-body { font-size:.78rem; color:var(--dim); line-height:1.55; }
+    /* Explicação didática de `.ts.active-phase`:
+     * `background: rgba(95,227,161,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(95,227,161,0.2)` — define a cor da borda. */
     .ts.active-phase { background:rgba(95,227,161,0.04); border-color:rgba(95,227,161,0.2); }
+    /* Explicação didática de `.ts.active-phase .ts-label`:
+     * `color: var(--green)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .ts.active-phase .ts-label { color:var(--green); }
+    /* Explicação didática de `.arch-timeline`:
+     * `margin-top: 14px` — define o espaço externo acima do elemento. */
     .arch-timeline { margin-top:14px; }
 
     /* ════════════ ABOUT ════════════ */
+    /* Explicação didática de `.about-layout`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 24px` — define o espacamento entre itens de um layout flex ou grid.
+     * `align-items: start` — alinha os itens no eixo transversal do layout flex/grid. */
     .about-layout { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+    /* Explicação didática de `.about-main`:
+     * `padding: 44px` — define o espaço interno entre o conteúdo e as bordas. */
     .about-main { padding:44px; }
+    /* Explicação didática de `.about-main h2`:
+     * `font-size: clamp(1.8rem,3.5vw,2.8rem)` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: -.02em` — ajusta o espaço entre os caracteres.
+     * `line-height: .95` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `margin-bottom: 20px` — define o espaço externo abaixo do elemento. */
     .about-main h2 { font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:900; text-transform:uppercase; letter-spacing:-.02em; line-height:.95; margin-bottom:20px; }
+    /* Explicação didática de `.about-main p`:
+     * `font-size: .95rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `line-height: 1.85` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `margin-bottom: 16px` — define o espaço externo abaixo do elemento. */
     .about-main p { font-size:.95rem; color:var(--dim); line-height:1.85; margin-bottom:16px; }
+    /* Explicação didática de `.about-side`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .about-side { display:flex; flex-direction:column; gap:14px; }
+    /* Explicação didática de `.about-card`:
+     * `padding: 28px 30px` — define o espaço interno entre o conteúdo e as bordas. */
     .about-card { padding:28px 30px; }
+    /* Explicação didática de `.about-card h4`:
+     * `font-size: .74rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .12em` — ajusta o espaço entre os caracteres.
+     * `color: var(--muted)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 8px` — define o espaço externo abaixo do elemento. */
     .about-card h4 { font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:8px; }
+    /* Explicação didática de `.about-card p`:
+     * `font-size: .9rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres. */
     .about-card p { font-size:.9rem; font-weight:600; }
+    /* Explicação didática de `.about-card span`:
+     * `font-size: .82rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento.
+     * `margin-top: 6px` — define o espaço externo acima do elemento.
+     * `line-height: 1.6` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .about-card span { font-size:.82rem; color:var(--dim); display:block; margin-top:6px; line-height:1.6; }
+    /* Explicação didática de `.problem-tags`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+     * `margin-top: 16px` — define o espaço externo acima do elemento. */
     .problem-tags { display:flex; flex-direction:column; gap:8px; margin-top:16px; }
+    /* Explicação didática de `.ptag`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid.
+     * `padding: 12px 16px` — define o espaço interno entre o conteúdo e as bordas.
+     * `background: rgba(255,255,255,0.03)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.07)` — define largura, estilo e cor da borda.
+     * `border-radius: 10px` — arredonda os cantos do elemento.
+     * `font-size: .84rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .ptag { display:flex; align-items:center; gap:10px; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:10px; font-size:.84rem; color:var(--dim); }
+    /* Explicação didática de `.ptag::before`:
+     * `content: '›'` — gera o conteúdo textual de um pseudo-elemento.
+     * `font-size: 1.1rem` — define o tamanho do texto.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano. */
     .ptag::before { content:'›'; font-size:1.1rem; color:var(--white); }
 
     /* ════════════ CONTACT ════════════ */
+    /* Explicação didática de `.contact-big`:
+     * `padding: 140px 56px 60px` — define o espaço interno entre o conteúdo e as bordas.
+     * `text-align: center` — alinha o texto dentro do elemento.
+     * `border-bottom: 1px solid rgba(255,255,255,0.07)` — define a borda inferior. */
     .contact-big { padding:140px 56px 60px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.07); }
+    /* Explicação didática de `.contact-big h1`:
+     * `font-size: clamp(4rem,10vw,8.5rem)` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: -.04em` — ajusta o espaço entre os caracteres.
+     * `line-height: .88` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `margin-bottom: 22px` — define o espaço externo abaixo do elemento. */
     .contact-big h1 { font-size:clamp(4rem,10vw,8.5rem); font-weight:900; text-transform:uppercase; letter-spacing:-.04em; line-height:.88; margin-bottom:22px; }
+    /* Explicação didática de `.contact-big p`:
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: 1rem` — define o tamanho do texto.
+     * `max-width: 440px` — limita a largura máxima do elemento.
+     * `margin: 0 auto` — define o espaço externo ao redor do elemento.
+     * `line-height: 1.7` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .contact-big p { color:var(--dim); font-size:1rem; max-width:440px; margin:0 auto; line-height:1.7; }
+    /* Explicação didática de `.contact-layout`:
+     * `display: grid` — define o modo de exibicao e o tipo de layout do elemento.
+     * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid.
+     * `gap: 20px` — define o espacamento entre itens de um layout flex ou grid. */
     .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    /* Explicação didática de `.contact-main`:
+     * `padding: 44px` — define o espaço interno entre o conteúdo e as bordas.
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `justify-content: space-between` — distribui e alinha os itens no eixo principal do layout.
+     * `min-height: 320px` — define a altura minima do elemento. */
     .contact-main { padding:44px; display:flex; flex-direction:column; justify-content:space-between; min-height:320px; }
+    /* Explicação didática de `.contact-main h2`:
+     * `font-size: 1.6rem` — define o tamanho do texto.
+     * `font-weight: 900` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: -.02em` — ajusta o espaço entre os caracteres.
+     * `margin-bottom: 14px` — define o espaço externo abaixo do elemento. */
     .contact-main h2 { font-size:1.6rem; font-weight:900; text-transform:uppercase; letter-spacing:-.02em; margin-bottom:14px; }
+    /* Explicação didática de `.contact-main p`:
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `font-size: .9rem` — define o tamanho do texto.
+     * `line-height: 1.8` — define a altura das linhas de texto e o espaço vertical entre elas.
+     * `margin-bottom: 28px` — define o espaço externo abaixo do elemento. */
     .contact-main p { color:var(--dim); font-size:.9rem; line-height:1.8; margin-bottom:28px; }
+    /* Explicação didática de `.contact-links`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 10px` — define o espacamento entre itens de um layout flex ou grid. */
     .contact-links { display:flex; flex-direction:column; gap:10px; }
+    /* Explicação didática de `.contact-link`:
+     * `display: inline-flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `align-items: center` — alinha os itens no eixo transversal do layout flex/grid.
+     * `gap: 12px` — define o espacamento entre itens de um layout flex ou grid.
+     * `background: rgba(255,255,255,0.04)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border: 1px solid rgba(255,255,255,0.12)` — define largura, estilo e cor da borda.
+     * `border-radius: 50px` — arredonda os cantos do elemento.
+     * `padding: 13px 22px` — define o espaço interno entre o conteúdo e as bordas.
+     * `font-size: .86rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres.
+     * `color: var(--white)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `text-decoration: none` — controla decorações do texto, como sublinhado.
+     * `backdrop-filter: blur(8px)` — aplica efeitos visuais, como desfoque, ao que aparece atras do elemento.
+     * `transition: background .2s, border-color .2s` — suaviza a mudanca de propriedades ao longo do tempo. */
     .contact-link { display:inline-flex; align-items:center; gap:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:50px; padding:13px 22px; font-size:.86rem; font-weight:600; color:var(--white); text-decoration:none; backdrop-filter:blur(8px); transition:background .2s, border-color .2s; }
+    /* Explicação didática de `.contact-link:hover`:
+     * `background: rgba(255,255,255,0.08)` — define o preenchimento visual de fundo, que pode ser cor ou gradiente.
+     * `border-color: rgba(255,255,255,0.26)` — define a cor da borda. */
     .contact-link:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.26); }
+    /* Explicação didática de `.contact-side`:
+     * `display: flex` — define o modo de exibicao e o tipo de layout do elemento.
+     * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+     * `gap: 14px` — define o espacamento entre itens de um layout flex ou grid. */
     .contact-side { display:flex; flex-direction:column; gap:14px; }
+    /* Explicação didática de `.contact-info-card`:
+     * `padding: 28px 30px` — define o espaço interno entre o conteúdo e as bordas. */
     .contact-info-card { padding:28px 30px; }
+    /* Explicação didática de `.contact-info-card h4`:
+     * `font-size: .72rem` — define o tamanho do texto.
+     * `font-weight: 700` — define a espessura visual dos caracteres.
+     * `text-transform: uppercase` — transforma a apresentacao das letras, por exemplo em maiusculas.
+     * `letter-spacing: .12em` — ajusta o espaço entre os caracteres.
+     * `color: var(--muted)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `margin-bottom: 8px` — define o espaço externo abaixo do elemento. */
     .contact-info-card h4 { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin-bottom:8px; }
+    /* Explicação didática de `.contact-info-card p`:
+     * `font-size: .9rem` — define o tamanho do texto.
+     * `font-weight: 600` — define a espessura visual dos caracteres. */
     .contact-info-card p { font-size:.9rem; font-weight:600; }
+    /* Explicação didática de `.contact-info-card span`:
+     * `font-size: .82rem` — define o tamanho do texto.
+     * `color: var(--dim)` — define a cor do texto e, quando aplicável, de elementos em primeiro plano.
+     * `display: block` — define o modo de exibicao e o tipo de layout do elemento.
+     * `margin-top: 5px` — define o espaço externo acima do elemento.
+     * `line-height: 1.6` — define a altura das linhas de texto e o espaço vertical entre elas. */
     .contact-info-card span { font-size:.82rem; color:var(--dim); display:block; margin-top:5px; line-height:1.6; }
 
     /* ════════════ RESPONSIVE ════════════ */
+    /* Aplica os estilos internos somente em telas de até 900 px, reorganizando a interface para dispositivos menores. */
     @media(max-width:900px) {
+      /* Explicação didática de `nav`:
+       * `padding: 13px 20px` — define o espaço interno entre o conteúdo e as bordas. */
       nav { padding:13px 20px; }
+      /* Explicação didática de `.nav-links`:
+       * `display: none` — define o modo de exibicao e o tipo de layout do elemento. */
       .nav-links { display:none; }
+      /* Explicação didática de `.sec`:
+       * `padding: 96px 20px 60px` — define o espaço interno entre o conteúdo e as bordas. */
       .sec { padding:96px 20px 60px; }
+      /* Explicação didática de `.page-hero`:
+       * `padding: 108px 20px 40px` — define o espaço interno entre o conteúdo e as bordas. */
       .page-hero { padding:108px 20px 40px; }
+      /* Explicação didática de `.page-hero .container`:
+       * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+       * `align-items: flex-start` — alinha os itens no eixo transversal do layout flex/grid. */
       .page-hero .container { flex-direction:column; align-items:flex-start; }
+      /* Explicação didática de `.stats-bar`:
+       * `padding: 22px 20px` — define o espaço interno entre o conteúdo e as bordas.
+       * `flex-wrap: wrap` — permite ou impede que os itens flexiveis passem para outra linha.
+       * `gap: 20px` — define o espacamento entre itens de um layout flex ou grid. */
       .stats-bar { padding:22px 20px; flex-wrap:wrap; gap:20px; }
+      /* Explicação didática de `.stat`:
+       * `border-right: none` — define a borda direita.
+       * `flex: 0 0 calc(50% - 10px)` — define como o item flexivel cresce, encolhe e ocupa espaço.
+       * `padding: 0` — define o espaço interno entre o conteúdo e as bordas. */
       .stat { border-right:none; flex:0 0 calc(50% - 10px); padding:0; }
+      /* Explicação didática de `.what-grid,.how-layout,.feat-grid,.feat-big,.tech-stack,.dash-grid,.dash-bottom,.about-layout,.contact-layout,.products-layout`:
+       * `grid-template-columns: 1fr` — define a quantidade e a largura das colunas do grid. */
       .what-grid,.how-layout,.feat-grid,.feat-big,.tech-stack,.dash-grid,.dash-bottom,.about-layout,.contact-layout,.products-layout { grid-template-columns:1fr; }
+      /* Explicação didática de `.what-card.big`:
+       * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+       * `gap: 24px` — define o espacamento entre itens de um layout flex ou grid. */
       .what-card.big { flex-direction:column; gap:24px; }
+      /* Explicação didática de `.dash-grid`:
+       * `grid-template-columns: 1fr 1fr` — define a quantidade e a largura das colunas do grid. */
       .dash-grid { grid-template-columns:1fr 1fr; }
+      /* Explicação didática de `.timeline-steps`:
+       * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados. */
       .timeline-steps { flex-direction:column; }
+      /* Explicação didática de `.ts`:
+       * `border-left: 1px solid rgba(255,255,255,0.08)!important` — define a borda esquerda.
+       * `border-radius: 0!important` — arredonda os cantos do elemento.
+       * `border-top: none` — define a borda superior. */
       .ts { border-left:1px solid rgba(255,255,255,0.08)!important; border-radius:0!important; border-top:none; }
+      /* Explicação didática de `.ts:first-child`:
+       * `border-radius: 14px 14px 0 0!important` — arredonda os cantos do elemento.
+       * `border-top: 1px solid rgba(255,255,255,0.08)!important` — define a borda superior. */
       .ts:first-child { border-radius:14px 14px 0 0!important; border-top:1px solid rgba(255,255,255,0.08)!important; }
+      /* Explicação didática de `.ts:last-child`:
+       * `border-radius: 0 0 14px 14px!important` — arredonda os cantos do elemento. */
       .ts:last-child { border-radius:0 0 14px 14px!important; }
+      /* Explicação didática de `.contact-big`:
+       * `padding: 108px 20px 48px` — define o espaço interno entre o conteúdo e as bordas. */
       .contact-big { padding:108px 20px 48px; }
+      /* Explicação didática de `footer`:
+       * `flex-direction: column` — define a direcao em que os itens flexiveis sao organizados.
+       * `gap: 8px` — define o espacamento entre itens de um layout flex ou grid.
+       * `text-align: center` — alinha o texto dentro do elemento.
+       * `padding: 24px 20px` — define o espaço interno entre o conteúdo e as bordas. */
       footer { flex-direction:column; gap:8px; text-align:center; padding:24px 20px; }
     }
+    /* Detecta a preferencia do usuário por menos movimento e desativa a animação dos fundos decorativos. */
     @media(prefers-reduced-motion:reduce) { .blob { animation:none; } }
+
+    .auth-open-btn { display:inline-flex; align-items:center; background:transparent; color:var(--white); border:1px solid var(--border); border-radius:24px; padding:9px 16px; font:600 .9rem Inter,sans-serif; cursor:pointer; margin-right:10px; }
+    .auth-open-btn:hover { background:rgba(255,255,255,.08); }
+    .auth-overlay { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.76); backdrop-filter:blur(14px); }
+    .auth-overlay.open { display:flex; }
+    .auth-card { width:min(100%,460px); padding:32px; background:#101014; border:1px solid rgba(255,255,255,.16); border-radius:22px; box-shadow:0 24px 90px rgba(0,0,0,.65); position:relative; }
+    .auth-card h2 { font-size:1.65rem; margin:0 0 8px; }
+    .auth-description { color:var(--dim); line-height:1.55; font-size:.94rem; margin-bottom:24px; }
+    .auth-field { display:block; margin-bottom:15px; }
+    .auth-field span { display:block; font-size:.83rem; color:var(--dim); margin-bottom:7px; }
+    .auth-field input { width:100%; padding:13px 14px; color:white; background:#08080b; border:1px solid rgba(255,255,255,.16); border-radius:11px; font:inherit; outline:none; }
+    .auth-field input:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(95,227,161,.1); }
+    .auth-submit { width:100%; border:0; border-radius:12px; padding:14px; background:var(--white); color:#08080b; font:700 1rem Inter,sans-serif; cursor:pointer; margin-top:4px; }
+    .auth-submit:disabled { opacity:.55; cursor:wait; }
+    .auth-switches { display:flex; justify-content:space-between; gap:12px; margin-top:18px; flex-wrap:wrap; }
+    .auth-link { border:0; background:transparent; color:var(--green); cursor:pointer; font:500 .88rem Inter,sans-serif; padding:4px 0; }
+    .auth-close { position:absolute; right:16px; top:14px; width:34px; height:34px; border:1px solid var(--border); background:transparent; color:white; border-radius:50%; cursor:pointer; font-size:1.1rem; }
+    .auth-message { display:none; padding:11px 12px; margin:0 0 16px; border-radius:10px; font-size:.88rem; line-height:1.45; }
+    .auth-message.error { display:block; background:rgba(255,107,107,.1); color:#ff9999; border:1px solid rgba(255,107,107,.22); }
+    .auth-message.success { display:block; background:rgba(95,227,161,.1); color:#8cf0bb; border:1px solid rgba(95,227,161,.22); }
+    .auth-user-label { color:var(--dim); font-size:.8rem; max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:inline-block; vertical-align:middle; margin-right:8px; }
+    @media(max-width:700px) {
+      .auth-open-btn { margin-right:0; padding:8px 11px; }
+      nav { padding-left:18px!important; padding-right:18px!important; }
+      .auth-card { padding:25px 21px; }
+    }
